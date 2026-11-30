@@ -33,8 +33,10 @@ chrome() {
 
 case ${1:-} in
   launch)
-    if up; then
-      echo "port $PORT already answers; not ours. Run '$0 stop' or set VERIFY_PORT." >&2
+    # Check the listening socket, not just an IPv4 request: a stray preview on
+    # [::1] would otherwise slip through and astro silently moves to another port.
+    if up || [[ -n $(ss -ltn "sport = :$PORT" | tail -n +2) ]]; then
+      echo "port $PORT is already in use by something else. Pick another with VERIFY_PORT." >&2
       exit 1
     fi
     cd "$ROOT"
