@@ -1,4 +1,5 @@
 export { analytics } from './analytics'
+export { certs, credlyProfile } from './certs'
 export { competitions } from './competitions'
 export { conferences } from './conferences'
 export { features } from './features'

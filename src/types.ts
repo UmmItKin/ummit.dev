@@ -54,6 +54,7 @@ export interface ProfileConfig {
     platforms?: Badge[]
     projects?: Badge[]
     community?: Badge[]
+    certifications?: Badge[]
     mbti?: Badge[]
     interests?: Badge[]
   }
@@ -97,6 +98,21 @@ export interface LinkEntry {
   text: string
   href: string
   icon: string
+}
+
+export interface CertLink {
+  text: string
+  href: string
+  icon: string
+}
+
+export interface CertEntry {
+  title: string
+  issuer: string
+  description: string
+  // Credly share badge id, rendered with Credly's embed script.
+  credlyBadgeId?: string
+  links: CertLink[]
 }
 
 export interface GearItem {

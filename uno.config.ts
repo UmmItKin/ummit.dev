@@ -136,6 +136,8 @@ export default defineConfig({
     'i-simple-icons-metasploit',
     'i-simple-icons-tryhackme',
     'i-simple-icons-hackthebox',
+    'i-simple-icons-credly',
+    'i-ri-file-pdf-2-line',
 
     'i-ri-key-2-line',
     'i-ri-heart-fill',

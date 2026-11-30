@@ -44,6 +44,7 @@ export const siteConfig = {
       { text: 'Projects', href: '/projects' },
       { text: 'Friends', href: '/friends' },
       { text: 'Gear', href: '/gear' },
+      { text: 'Certs', href: '/certs' },
       { text: 'Links', href: '/links' },
     ] as NavLink[],
   },

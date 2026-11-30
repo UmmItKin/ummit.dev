@@ -70,6 +70,24 @@ export const profile: ProfileConfig = {
         image: '/badges/cryptohack.png',
       },
     ],
+    certifications: [
+      {
+        href: 'https://tryhackme.com/certification/certificate/3ba352bd-6448-43ea-b688-7e0fdb7ff463',
+        title: 'PT1',
+        subtitle: 'TryHackMe Certification',
+        description: 'Jr Penetration Tester, a 48-hour practical exam.',
+        icon: 'i-simple-icons-tryhackme',
+        color: '#C11111',
+      },
+      {
+        href: 'https://www.credly.com/users/ummit.kin',
+        title: 'Credly',
+        subtitle: 'Digital Badges',
+        description: 'My verified badges, including PT1.',
+        icon: 'i-simple-icons-credly',
+        color: '#FF6B00',
+      },
+    ],
     projects: [
       {
         href: 'https://docs.ummit.dev/',

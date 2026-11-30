@@ -4,6 +4,7 @@ import { generateOgImage, ogResponse } from '@/utils/og-image'
 const pages: Record<string, [string, string]> = {
   'blog': ['Page', 'Blog'],
   'ctf': ['Page', 'CTF Writeups'],
+  'certs': ['Page', 'Certifications'],
   'friends': ['Page', 'Friends'],
   'gear': ['Page', 'My Gear'],
   'index': ['Home', 'UmmIt Kin Personal Website'],
