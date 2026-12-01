@@ -55,6 +55,7 @@ export interface ProfileConfig {
     projects?: Badge[]
     community?: Badge[]
     certifications?: Badge[]
+    cv?: Badge[]
     mbti?: Badge[]
     interests?: Badge[]
   }

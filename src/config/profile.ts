@@ -88,6 +88,15 @@ export const profile: ProfileConfig = {
         color: '#FF6B00',
       },
     ],
+    cv: [
+      {
+        href: '/cv.pdf',
+        title: 'CV',
+        subtitle: 'Résumé',
+        description: 'Education, experience, projects, and certifications in one PDF.',
+        icon: 'i-ri-file-user-line',
+      },
+    ],
     projects: [
       {
         href: 'https://docs.ummit.dev/',
