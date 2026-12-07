@@ -49,7 +49,9 @@ export const gear: GearSection[] = [
       { label: 'Monitor', value: 'AOC Q24G2A/BK 165 Hz' },
       { label: 'Pen Tablet', value: 'Wacom CTL-472' },
       { label: 'Microphone', value: 'HyperX SoloCast - USB Microphone (Black)' },
-      { label: 'Headphones', value: 'Pixel Buds Pro 2' },
+      { label: 'Headphones', value: 'Sony WF-1000XM6 / <s>Pixel Buds Pro 2</s>' },
+      { label: 'Charger (Home)', value: '2themax TF260XJ 200W 6-Port GaN USB Charger' },
+      { label: 'Charger (Travel / Home)', value: 'Schneider 100W GaN USB Charger (3C+1A)' },
     ],
   },
   {
