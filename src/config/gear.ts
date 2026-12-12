@@ -42,10 +42,9 @@ export const gear: GearSection[] = [
     subtitle: 'My daily peripherals!',
     icon: 'i-ri-keyboard-line',
     items: [
-      { label: 'Keyboard (Main)', value: 'ZSA Moonlander MK1 (Kailh Silver, Black keycaps)' },
-      { label: 'Keyboard (Fallback)', value: 'MSI GK20 Gaming Keyboard' },
+      { label: 'Keyboard (Main)', value: 'Ducky One 3 SF Daybreak RGB Mechanical Keyboard (Cherry MX Blue)' },
+      { label: 'Keyboard (Repairing)', value: 'ZSA Moonlander MK1 (Kailh Silver, Black keycaps), just broke, being fixed' },
       { label: 'Mouse', value: 'Logitech G502 X Wired Gaming Mouse - Black' },
-      { label: 'Chair', value: 'Cooler Master CALIBER X2 - Grey' },
       { label: 'Monitor', value: 'AOC Q24G2A/BK 165 Hz' },
       { label: 'Pen Tablet', value: 'Wacom CTL-472' },
       { label: 'Microphone', value: 'HyperX SoloCast - USB Microphone (Black)' },
