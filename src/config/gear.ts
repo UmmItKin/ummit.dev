@@ -38,23 +38,6 @@ export const gear: GearSection[] = [
     ],
   },
   {
-    title: 'Peripherals',
-    subtitle: 'My daily peripherals!',
-    icon: 'i-ri-keyboard-line',
-    items: [
-      { label: 'Keyboard (Main)', value: 'Ducky One 3 SF Daybreak RGB Mechanical Keyboard (Cherry MX Blue)' },
-      { label: 'Keyboard (Repairing)', value: 'ZSA Moonlander MK1 (Kailh Silver, Black keycaps), just broke, being fixed' },
-      { label: 'Mouse', value: 'Logitech G502 X Wired Gaming Mouse - Black' },
-      { label: 'Monitor', value: 'AOC Q24G2A/BK 165 Hz' },
-      { label: 'Pen Tablet', value: 'Wacom CTL-472' },
-      { label: 'Microphone', value: 'HyperX SoloCast - USB Microphone (Black)' },
-      { label: 'Headphones', value: 'Sony WF-1000XM6 / <s>Pixel Buds Pro 2</s>' },
-      { label: 'Charger (Home)', value: '2themax TF260XJ 200W 6-Port GaN USB Charger' },
-      { label: 'Charger (Travel / Home)', value: 'Schneider 100W GaN USB Charger (3C+1A)' },
-      { label: 'Cable (USB-C)', value: 'BoostCharge USB-C to USB-C Charging Cable 240W' },
-    ],
-  },
-  {
     title: 'Work',
     subtitle: 'My Mini-PC for work.',
     icon: 'i-ri-server-line',
@@ -67,17 +50,6 @@ export const gear: GearSection[] = [
       { label: 'Display', value: '1x HDMI, 1x DisplayPort' },
       { label: 'Connectivity', value: 'WiFi 6, Bluetooth 5.2, 2.5G LAN' },
       { label: 'OS', value: 'Arch Linux' },
-    ],
-  },
-  {
-    title: 'Cyberdesk',
-    subtitle: 'Hacking and research gear.',
-    icon: 'i-ri-radar-line',
-    items: [
-      { label: 'WiFi Adapter', value: 'USB WiFi Adapter (RTL8812AU)' },
-      { label: 'Wireless Gear', value: '<s>WiFi Pineapple</s>' },
-      { label: 'Mini BadUSB', value: 'Raspberry Pi Pico 2' },
-      { label: 'More', value: 'and... more coming...' },
     ],
   },
   {
@@ -100,6 +72,34 @@ export const gear: GearSection[] = [
     ],
   },
   {
+    title: 'Peripherals',
+    subtitle: 'My daily peripherals!',
+    icon: 'i-ri-keyboard-line',
+    items: [
+      { label: 'Keyboard (Main)', value: 'Ducky One 3 SF Daybreak RGB Mechanical Keyboard (Cherry MX Blue)' },
+      { label: 'Keyboard (Repairing)', value: 'ZSA Moonlander MK1 (Kailh Silver, Black keycaps), just broke, being fixed' },
+      { label: 'Mouse', value: 'Logitech G502 X Wired Gaming Mouse - Black' },
+      { label: 'Monitor', value: 'AOC Q24G2A/BK 165 Hz' },
+      { label: 'Pen Tablet', value: 'Wacom CTL-472' },
+      { label: 'Microphone', value: 'HyperX SoloCast - USB Microphone (Black)' },
+      { label: 'Headphones', value: 'Sony WF-1000XM6 / <s>Pixel Buds Pro 2</s>' },
+      { label: 'Charger (Home)', value: '2themax TF260XJ 200W 6-Port GaN USB Charger' },
+      { label: 'Charger (Travel / Home)', value: 'Schneider 100W GaN USB Charger (3C+1A)' },
+      { label: 'Cable (USB-C)', value: 'BoostCharge USB-C to USB-C Charging Cable 240W' },
+    ],
+  },
+  {
+    title: 'Cyberdesk',
+    subtitle: 'Hacking and research gear.',
+    icon: 'i-ri-radar-line',
+    items: [
+      { label: 'WiFi Adapter', value: 'USB WiFi Adapter (RTL8812AU)' },
+      { label: 'Wireless Gear', value: '<s>WiFi Pineapple</s>' },
+      { label: 'Mini BadUSB', value: 'Raspberry Pi Pico 2' },
+      { label: 'More', value: 'and... more coming...' },
+    ],
+  },
+  {
     title: 'Mobile Devices',
     subtitle: 'Mobile Device that I use daily.',
     icon: 'i-ri-smartphone-line',
@@ -112,15 +112,6 @@ export const gear: GearSection[] = [
     ],
   },
   {
-    title: 'Past Gear',
-    subtitle: 'Gear I used before and no longer use.',
-    icon: 'i-ri-history-line',
-    items: [
-      { label: 'Keyboard (Fallback)', value: 'MSI GK20 Gaming Keyboard' },
-      { label: 'Chair', value: 'Cooler Master CALIBER X2 - Grey' },
-    ],
-  },
-  {
     title: 'Favorite Software',
     subtitle: 'Some of my favorite software that I use daily.',
     icon: 'i-ri-apps-line',
@@ -128,6 +119,15 @@ export const gear: GearSection[] = [
       { label: 'Code Editor', value: 'Neovim' },
       { label: 'Web Browser', value: 'Floorp/Brave' },
       { label: 'Terminal Emulator', value: 'Kitty' },
+    ],
+  },
+  {
+    title: 'Past Gear',
+    subtitle: 'Gear I used before and no longer use.',
+    icon: 'i-ri-history-line',
+    items: [
+      { label: 'Keyboard (Fallback)', value: 'MSI GK20 Gaming Keyboard' },
+      { label: 'Chair', value: 'Cooler Master CALIBER X2 - Grey' },
     ],
   },
 ]
