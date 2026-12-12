@@ -52,6 +52,7 @@ export const gear: GearSection[] = [
       { label: 'Headphones', value: 'Sony WF-1000XM6 / <s>Pixel Buds Pro 2</s>' },
       { label: 'Charger (Home)', value: '2themax TF260XJ 200W 6-Port GaN USB Charger' },
       { label: 'Charger (Travel / Home)', value: 'Schneider 100W GaN USB Charger (3C+1A)' },
+      { label: 'Cable (USB-C)', value: 'BoostCharge USB-C to USB-C Charging Cable 240W' },
     ],
   },
   {
