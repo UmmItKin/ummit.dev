@@ -3,7 +3,7 @@ import type { GearSection } from '@/types'
 export const gear: GearSection[] = [
   {
     title: 'Desktop',
-    subtitle: 'Primary machine for all tasks (When not using laptop)',
+    subtitle: 'Primary machine for all tasks (When not using laptop). Currently broken and being fixed.',
     icon: 'i-ri-computer-line',
     items: [
       { label: 'Motherboard', value: 'Gigabyte B760M GAMING X' },
@@ -56,7 +56,7 @@ export const gear: GearSection[] = [
   },
   {
     title: 'Server',
-    subtitle: 'My home server for various self-hosted services.',
+    subtitle: 'My Mini-PC for various self-hosted services.',
     icon: 'i-ri-server-line',
     items: [
       { label: 'Device', value: 'NucBox K6 Mini PC' },
@@ -85,10 +85,18 @@ export const gear: GearSection[] = [
     subtitle: 'My home router for network management.',
     icon: 'i-ri-router-line',
     items: [
+      { label: 'Device', value: 'ASUS router' },
+    ],
+  },
+  {
+    title: 'Ad Blocker',
+    subtitle: 'Network-wide ad blocker on a Raspberry Pi. Still being built.',
+    icon: 'i-ri-shield-line',
+    items: [
       { label: 'Device', value: 'Raspberry Pi 4B' },
       { label: 'RAM', value: '8GB LPDDR4-3200 SDRAM' },
       { label: 'Storage', value: 'microSD 128GB' },
-      { label: 'OS', value: 'OpenWrt' },
+      { label: 'Status', value: 'In progress' },
     ],
   },
   {
