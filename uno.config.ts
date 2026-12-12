@@ -82,6 +82,7 @@ export default defineConfig({
     'i-ri-computer-line',
     'i-ri-macbook-line',
     'i-ri-keyboard-line',
+    'i-ri-history-line',
     'i-ri-server-line',
     'i-ri-router-line',
     'i-ri-smartphone-line',

@@ -104,6 +104,15 @@ export const gear: GearSection[] = [
     ],
   },
   {
+    title: 'Past Gear',
+    subtitle: 'Gear I used before and no longer use.',
+    icon: 'i-ri-history-line',
+    items: [
+      { label: 'Keyboard (Fallback)', value: 'MSI GK20 Gaming Keyboard' },
+      { label: 'Chair', value: 'Cooler Master CALIBER X2 - Grey' },
+    ],
+  },
+  {
     title: 'Favorite Software',
     subtitle: 'Some of my favorite software that I use daily.',
     icon: 'i-ri-apps-line',
