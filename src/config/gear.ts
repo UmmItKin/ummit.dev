@@ -55,8 +55,8 @@ export const gear: GearSection[] = [
     ],
   },
   {
-    title: 'Server',
-    subtitle: 'My Mini-PC for various self-hosted services.',
+    title: 'Work',
+    subtitle: 'My Mini-PC for work.',
     icon: 'i-ri-server-line',
     items: [
       { label: 'Device', value: 'NucBox K6 Mini PC' },
