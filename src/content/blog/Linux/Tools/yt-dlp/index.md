@@ -2,7 +2,7 @@
 title: "yt-dlp: The Complete Video Download Tool Guide"
 description: "Download videos and audio from YouTube and hundreds of sites using yt-dlp command-line tool."
 date: 2023-08-12T11:46:50+0800
-lastmod: 2026-07-28T01:35:00+0800
+lastmod: 2026-12-12T12:00:00+0800
 tag: "yt-dlp, Video Download, CLI Tools"
 lang: en-US
 ---
@@ -280,6 +280,26 @@ yt-dlp --id [video URL]
 ```
 
 The resulting output name could be something like `C-o8pTi6vd.webm`.
+
+## Using Browser Cookies
+
+Some videos only play when you are signed in, such as age-restricted or members-only content. yt-dlp can read the cookies from a browser profile on your computer, so the download uses the session you already have.
+
+```shell
+yt-dlp --cookies-from-browser "firefox:/home/user/.floorp/example.default-default" --no-playlist -f "best[height<=720]/best" -o "video.%(ext)s" [video URL]
+```
+
+The value after `firefox:` is the path to the profile folder. Floorp stores its profiles under `~/.floorp/`, and Firefox uses `~/.mozilla/firefox/`. The folder name usually ends in `.default-default` or `.default-release`. Replace `example.default-default` with your own folder name.
+
+- `--cookies-from-browser`: reads the cookies from that profile. A successful run prints a line such as `Extracted 74 cookies from firefox`.
+- `--no-playlist`: downloads only the video when the link also points to a playlist.
+- `-f "best[height<=720]/best"`: picks the best format up to 720p. If no 720p format exists, it falls back to the best format available.
+- `-o "video.%(ext)s"`: names the file `video` and keeps the extension that matches the format.
+
+Keep two things in mind:
+
+- A cookie file gives access to your signed-in accounts. Do not share it, paste its contents anywhere, or commit it to a repository.
+- If yt-dlp cannot read the cookie database, close the browser and run the command again. A running browser can keep the file locked.
 
 ## Proxy Management
 
