@@ -1,8 +1,229 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0d1117"/>
-  <rect x="10" y="22" width="20" height="6" rx="1.5" fill="#e6e6e6"/>
-  <rect x="10" y="36" width="20" height="6" rx="1.5" fill="#e6e6e6"/>
-  <rect x="46" y="14" width="6" height="36" rx="1.5" fill="#1ed760"/>
-  <rect x="36" y="14" width="16" height="6" rx="1.5" fill="#1ed760"/>
-  <rect x="36" y="44" width="16" height="6" rx="1.5" fill="#1ed760"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#100c1d" />
+      <stop offset="55%" stop-color="#0b0914" />
+      <stop offset="100%" stop-color="#05040a" />
+    </radialGradient>
+
+    <radialGradient id="ambientGlow" cx="50%" cy="62%" r="46%">
+      <stop offset="0%" stop-color="#7e22ce" stop-opacity="0.12" />
+      <stop offset="65%" stop-color="#4c1d95" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#05040a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Brushed royal-amethyst metallic gradients -->
+    <linearGradient id="metalInnerU" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#5b3399" />
+      <stop offset="32%" stop-color="#452478" />
+      <stop offset="60%" stop-color="#5d369c" />
+      <stop offset="86%" stop-color="#331b59" />
+      <stop offset="100%" stop-color="#22133d" />
+    </linearGradient>
+
+    <linearGradient id="wingUpperL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#321a57" />
+      <stop offset="55%" stop-color="#4a2880" />
+      <stop offset="100%" stop-color="#2b164a" />
+    </linearGradient>
+
+    <linearGradient id="wingLowerL" x1="0%" y1="15%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#3b2264" />
+      <stop offset="50%" stop-color="#5b3399" />
+      <stop offset="100%" stop-color="#2a164a" />
+    </linearGradient>
+
+    <linearGradient id="wingUpperR" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#583196" />
+      <stop offset="55%" stop-color="#432373" />
+      <stop offset="100%" stop-color="#2b164a" />
+    </linearGradient>
+
+    <linearGradient id="wingLowerR" x1="100%" y1="15%" x2="0%" y2="85%">
+      <stop offset="0%" stop-color="#4d2b85" />
+      <stop offset="50%" stop-color="#653ba8" />
+      <stop offset="100%" stop-color="#2c174d" />
+    </linearGradient>
+
+    <linearGradient id="outerShellL" x1="0%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#442475" />
+      <stop offset="40%" stop-color="#341b5c" />
+      <stop offset="75%" stop-color="#47267a" />
+      <stop offset="100%" stop-color="#1e1036" />
+    </linearGradient>
+
+    <linearGradient id="outerShellR" x1="100%" y1="5%" x2="15%" y2="95%">
+      <stop offset="0%" stop-color="#532d8f" />
+      <stop offset="40%" stop-color="#3b2264" />
+      <stop offset="75%" stop-color="#4b2982" />
+      <stop offset="100%" stop-color="#1e1036" />
+    </linearGradient>
+
+    <linearGradient id="chevronL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e2a87" />
+      <stop offset="100%" stop-color="#22133d" />
+    </linearGradient>
+
+    <linearGradient id="chevronR" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#412273" />
+      <stop offset="100%" stop-color="#190d2e" />
+    </linearGradient>
+
+    <linearGradient id="bevelTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff" />
+      <stop offset="50%" stop-color="#a78bfa" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+
+    <linearGradient id="bevelEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d8b4fe" />
+      <stop offset="55%" stop-color="#a78bfa" />
+      <stop offset="100%" stop-color="#5b3399" />
+    </linearGradient>
+
+    <linearGradient id="channelGlowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7e22ce" stop-opacity="0" />
+      <stop offset="28%" stop-color="#a855f7" stop-opacity="0.75" />
+      <stop offset="68%" stop-color="#c084fc" stop-opacity="1" />
+      <stop offset="90%" stop-color="#a855f7" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#7e22ce" stop-opacity="0.15" />
+    </linearGradient>
+
+    <linearGradient id="channelCoreGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0" />
+      <stop offset="32%" stop-color="#c084fc" stop-opacity="0.6" />
+      <stop offset="70%" stop-color="#f3e8ff" stop-opacity="0.95" />
+      <stop offset="92%" stop-color="#c084fc" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#9333ea" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="glowBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+
+  <!-- Obsidian-indigo rounded square -->
+  <rect width="512" height="512" rx="104" fill="url(#bgGrad)" />
+  <rect width="512" height="512" rx="104" fill="url(#ambientGlow)" />
+
+  <!-- Electric-purple inner channel glow (soft bloom + smooth core) -->
+  <g filter="url(#glowBlur)">
+    <path
+      d="M 151 164 L 151 278 C 151 322 174 348 206 365"
+      fill="none"
+      stroke="url(#channelGlowGrad)"
+      stroke-width="14"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 361 164 L 361 278 C 361 322 338 348 306 365"
+      fill="none"
+      stroke="url(#channelGlowGrad)"
+      stroke-width="14"
+      stroke-linecap="round"
+    />
+  </g>
+  <path
+    d="M 151 174 L 151 278 C 151 320 174 346 205 362"
+    fill="none"
+    stroke="url(#channelCoreGrad)"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 361 174 L 361 278 C 361 320 338 346 307 362"
+    fill="none"
+    stroke="url(#channelCoreGrad)"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+
+  <!-- OUTER LOWER U-SHELL (left + right halves) -->
+  <path
+    d="M 90 128 L 144 160 L 144 276 C 144 322 164 348 192 365 L 256 439 L 256 452 C 150 404 90 352 90 282 Z"
+    fill="url(#outerShellL)"
+  />
+  <path
+    d="M 422 128 L 368 160 L 368 276 C 368 322 348 348 320 365 L 256 439 L 256 452 C 362 404 422 352 422 282 Z"
+    fill="url(#outerShellR)"
+  />
+  <!-- Outer shell inner-channel bevel highlight -->
+  <path
+    d="M 90 128 L 144 160 L 144 276 C 144 322 164 348 192 365 M 422 128 L 368 160 L 368 276 C 368 322 348 348 320 365"
+    fill="none"
+    stroke="#a855f7"
+    stroke-opacity="0.72"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <!-- Outer shell outer shield bevel -->
+  <path
+    d="M 90 128 L 90 282 C 90 352 150 404 256 452 C 362 404 422 352 422 282 L 422 128"
+    fill="none"
+    stroke="url(#bevelEdge)"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- INNER U-RIBBON & UPPER FOLDED BLADES -->
+  <path
+    d="M 90 60 L 198 124 L 198 268 C 198 292 206 302 222 312 L 256 332 L 290 312 C 306 302 314 292 314 268 L 314 124 L 422 60 L 422 112 L 354 152 L 354 276 C 354 320 326 342 256 376 C 186 342 158 320 158 276 L 158 152 L 90 112 Z"
+    fill="url(#metalInnerU)"
+  />
+
+  <!-- Upper folded wing facets -->
+  <polygon points="90,60 158,140 158,152 90,112" fill="url(#wingLowerL)" />
+  <polygon points="90,60 198,124 158,140" fill="url(#wingUpperL)" />
+  <polygon points="422,60 354,140 354,152 422,112" fill="url(#wingLowerR)" />
+  <polygon points="422,60 314,124 354,140" fill="url(#wingUpperR)" />
+
+  <!-- Subtle dark center miter crease on inner U bottom -->
+  <line x1="256" y1="332" x2="256" y2="376" stroke="#180c2c" stroke-width="2" />
+
+  <!-- Crisp lavender bevel highlights on inner U-ribbon & upper wings -->
+  <path
+    d="M 90 60 L 198 124 L 198 268 C 198 292 206 302 222 312 L 256 332 L 290 312 C 306 302 314 292 314 268 L 314 124 L 422 60"
+    fill="none"
+    stroke="url(#bevelTop)"
+    stroke-width="2.8"
+    stroke-linejoin="round"
+  />
+  <!-- Fold crease lines on upper wings -->
+  <path
+    d="M 90 60 L 158 140 L 198 124 M 422 60 L 354 140 L 314 124"
+    fill="none"
+    stroke="#d8b4fe"
+    stroke-opacity="0.45"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+  <!-- Outer rim of inner U-ribbon & diagonal gap edge -->
+  <path
+    d="M 90 112 L 158 152 L 158 276 C 158 320 186 342 256 376 C 326 342 354 320 354 276 L 354 152 L 422 112"
+    fill="none"
+    stroke="#c084fc"
+    stroke-opacity="0.82"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <!-- Vertical outer edges of upper blades -->
+  <path
+    d="M 90 60 L 90 112 M 422 60 L 422 112"
+    fill="none"
+    stroke="#d8b4fe"
+    stroke-width="2.5"
+  />
+
+  <!-- BOTTOM CENTER V-CHEVRON NOTCH (nested cleanly below inner U-ribbon) -->
+  <polygon points="204,354 256,390 256,434 195,367" fill="url(#chevronL)" />
+  <polygon points="308,354 256,390 256,434 317,367" fill="url(#chevronR)" />
+  <line x1="256" y1="390" x2="256" y2="434" stroke="#130824" stroke-width="2" />
+  <polygon
+    points="204,354 256,390 308,354 317,367 256,434 195,367"
+    fill="none"
+    stroke="#a78bfa"
+    stroke-opacity="0.88"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
 </svg>
