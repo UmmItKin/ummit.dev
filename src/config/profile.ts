@@ -90,7 +90,7 @@ export const profile: ProfileConfig = {
     ],
     cv: [
       {
-        href: '/cv.pdf',
+        href: '/LamKin_CV.pdf',
         title: 'CV',
         subtitle: 'Résumé',
         description: 'Education, experience, projects, and certifications in one PDF.',

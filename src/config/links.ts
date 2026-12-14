@@ -10,7 +10,7 @@ export const links: LinkEntry[] = [
   },
   {
     text: 'CV',
-    href: '/cv.pdf',
+    href: '/LamKin_CV.pdf',
     icon: 'i-ri-file-user-line',
   },
   {
