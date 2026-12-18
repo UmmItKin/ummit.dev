@@ -7,7 +7,7 @@ export const certs: CertEntry[] = [
     title: 'Jr Penetration Tester (PT1)',
     issuer: 'TryHackMe',
     description:
-      'A 48-hour practical exam in three sections. It covers finding, exploiting, and reporting vulnerabilities in a simulated penetration test.',
+      'A 48-hour practical exam in three sections. It covers finding, exploiting, and reporting vulnerabilities in a simulated penetration test. Passed in November 2026.',
     credlyBadgeId: '61869e81-1f9e-41b6-bbfc-88d967efebd1',
     links: [
       {
