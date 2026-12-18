@@ -143,7 +143,24 @@ const targets = [
       }
       dialog.dataset.bound = '1'
 
-      const url = dialog.dataset.url || location.href
+      // The build bakes in Astro.site, but the same build is served from every domain, so swap in the one the reader is on.
+      const built = new URL(dialog.dataset.url || location.href)
+      const url = built.href.replace(built.origin, location.origin)
+      if (built.origin !== location.origin) {
+        dialog.querySelectorAll('a[href]').forEach((a) => {
+          a.setAttribute(
+            'href',
+            (a.getAttribute('href') || '').replace(
+              encodeURIComponent(built.origin),
+              encodeURIComponent(location.origin),
+            ),
+          )
+        })
+        const shown = dialog.querySelector('.share-url')
+        if (shown) {
+          shown.textContent = url
+        }
+      }
       const title = dialog.dataset.title || document.title
       const openBtn = document.querySelector('.share-open')
       const closeBtn = dialog.querySelector('.share-close')
