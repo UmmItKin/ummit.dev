@@ -21,6 +21,11 @@ export const certs: CertEntry[] = [
         icon: 'i-simple-icons-tryhackme',
       },
       {
+        text: 'Exam review',
+        href: '/musings/pt1-review',
+        icon: 'i-ri-book-2-line',
+      },
+      {
         text: 'Certificate PDF',
         href: 'https://assets.tryhackme.com/certification-certificate/6b09600a191c52e7ebca53e0.pdf',
         icon: 'i-ri-file-pdf-2-line',
