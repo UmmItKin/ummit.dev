@@ -1,7 +1,7 @@
 ---
 title: TryHackMe Jr Penetration Tester (PT1) 考試心得
 description: 805 分過 PT1，合格線 750。講下點解就算冇打晒所有機都要交 report，同埋 AI review 點樣幫你知道自己差咩。
-date: 2026-11-01
+date: 2026-11-27
 lastmod: 2026-12-18
 ---
 
@@ -13,7 +13,9 @@ lastmod: 2026-12-18
 
 呢篇唔會寫任何同考試題目有關係嘅內容，淨係講我自己嘅經驗同心得。
 
-![TryHackMe 個人頁面上嘅 PT1 Certified 徽章](./profile.png)
+![TryHackMe 嘅 PT1 證書頁面](./certificate.png)
+
+![TryHackMe 嘅 PT1 考試結果](./result.png)
 
 ## 證書
 
