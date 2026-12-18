@@ -13,6 +13,14 @@ lastmod: 2026-12-18
 
 呢篇唔會寫任何同考試題目有關係嘅內容，淨係講我自己嘅經驗同心得。
 
+![TryHackMe 個人頁面上嘅 PT1 Certified 徽章](./profile.png)
+
+## 證書
+
+- [Credly badge](https://www.credly.com/badges/61869e81-1f9e-41b6-bbfc-88d967efebd1)
+- [TryHackMe certificate](https://tryhackme.com/certification/certificate/3ba352bd-6448-43ea-b688-7e0fdb7ff463)
+- [Certificate PDF](https://assets.tryhackme.com/certification-certificate/6b09600a191c52e7ebca53e0.pdf)
+
 ## 整體感覺
 
 成個考試入面，有一部機特別難。不過佢其實唔算係新手機，唔係有咩好奇怪嘅新技巧，淨係難啲搵到入口。
