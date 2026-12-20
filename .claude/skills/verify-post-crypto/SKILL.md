@@ -91,12 +91,12 @@ All four were caught when this skill was written.
 |---|---|
 | `src/utils/post-crypto.ts`: `encryptPost`, `decryptPost`, `deriveKey`, payload layout (1 version byte, 16-byte salt, 12-byte IV, ciphertext with tag) | every property |
 
-Sync commit: `f5adf17`. The check was confirmed to describe `post-crypto.ts` at this commit.
+Sync commit: `4234fb7`. The check was confirmed to describe `post-crypto.ts` at this commit.
 
 To see whether the code moved since:
 
 ```bash
-git log --oneline f5adf17..HEAD -- src/utils/post-crypto.ts
+git log --oneline 4234fb7..HEAD -- src/utils/post-crypto.ts
 ```
 
 If that prints commits, read them, confirm the layout offsets and the six properties still describe the code, run the check, and only then replace the sync commit above with the new one. Do not move it forward just because the check passes.
