@@ -24,6 +24,7 @@ up() { curl -s -o /dev/null "$BASE/"; }
 # Headless Chrome with every host but localhost unresolvable, so a page load
 # cannot write to the production Firestore counters or Umami analytics.
 chrome() {
+  command -v "$CHROME" >/dev/null || { echo "$CHROME not found. Install it or set CHROME=<browser>." >&2; exit 1; }
   local profile
   profile=$(mktemp -d)
   "$CHROME" --headless=new --disable-gpu --user-data-dir="$profile" \

@@ -11,7 +11,7 @@ The site is static, so the thing a visitor touches is the HTML, CSS, images and 
 V=.claude/skills/verify-ummit/verify.sh
 ```
 
-Needs `bun`, `curl`, `ss` and `google-chrome-stable` (override with `CHROME=`).
+Needs `bun`, `curl`, `ss` and `google-chrome-stable` (override with `CHROME=`). `dom` and `shot` exit 1 with a message if the browser is missing. Brave's headless mode hung on this machine, so install Chrome or Chromium for those two.
 
 ## Launch
 

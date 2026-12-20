@@ -30,8 +30,10 @@ Each file has an H1, one paragraph on what the visitor sees, then four H2s in th
 - [Listing pages](./listing-pages.md): `/blog`, `/ctf`, `/infosec`, `/musings`, `/research`.
 - [OG images](./og-images.md): the generated social card for posts and pages.
 - [RSS feed](./rss-feed.md): `/rss.xml`.
+- [Header](./header.md): sticky bar with the scroll progress line.
 
 ## Not mapped
 
 - Password-protected posts. No post in the repo sets `password`, and unlocking needs typing, which this harness cannot do.
+- `/certs` (serves 200 and has an OG image), the post image carousel and the share dialog. Add a file when a change touches one.
 - Homepage sections, `/friends`, `/gear`, `/links`, `/projects`, `/video`. Add a file when a change touches one.
