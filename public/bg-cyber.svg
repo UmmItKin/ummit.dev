@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="416" viewBox="0 0 700 416" fill="none">
+  <defs>
+    <style>
+      .asm {
+        font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 10.5px;
+      }
+      .lbl  { fill: #3fb950; fill-opacity: 0.30; }
+      .addr { fill: #58a6ff; fill-opacity: 0.30; }
+      .hex  { fill: #8b949e; fill-opacity: 0.19; }
+      .op   { fill: #e6edf3; fill-opacity: 0.27; }
+      .reg  { fill: #79c0ff; fill-opacity: 0.25; }
+      .jmp  { fill: #3fb950; fill-opacity: 0.32; }
+      .cmt  { fill: #8b949e; fill-opacity: 0.17; }
+    </style>
+  </defs>
+
+  <!-- Column 1: x86-64 disassembly listing -->
+  <g transform="translate(20, 22)">
+    <text x="0" y="0" class="asm lbl">0000000000401000 &lt;_start&gt;:</text>
+    <text y="18"  class="asm"><tspan x="0" class="addr">401000:</tspan><tspan x="52" class="hex">f3 0f 1e fa</tspan><tspan x="160" class="op">endbr64</tspan></text>
+    <text y="34"  class="asm"><tspan x="0" class="addr">401004:</tspan><tspan x="52" class="hex">31 ed</tspan><tspan x="160" class="op">xor</tspan><tspan x="208" class="reg">ebp, ebp</tspan></text>
+    <text y="50"  class="asm"><tspan x="0" class="addr">401006:</tspan><tspan x="52" class="hex">49 89 d1</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">r9, rdx</tspan></text>
+    <text y="66"  class="asm"><tspan x="0" class="addr">401009:</tspan><tspan x="52" class="hex">5e</tspan><tspan x="160" class="op">pop</tspan><tspan x="208" class="reg">rsi</tspan></text>
+    <text y="82"  class="asm"><tspan x="0" class="addr">40100a:</tspan><tspan x="52" class="hex">48 89 e2</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">rdx, rsp</tspan></text>
+    <text y="98"  class="asm"><tspan x="0" class="addr">40100d:</tspan><tspan x="52" class="hex">48 83 e4 f0</tspan><tspan x="160" class="op">and</tspan><tspan x="208" class="reg">rsp, -0x10</tspan></text>
+    <text y="114" class="asm"><tspan x="0" class="addr">401011:</tspan><tspan x="52" class="hex">e8 4a 01 00 00</tspan><tspan x="160" class="jmp">call</tspan><tspan x="208" class="addr">401160 &lt;main&gt;</tspan></text>
+    <text y="130" class="asm"><tspan x="0" class="addr">401016:</tspan><tspan x="52" class="hex">f4</tspan><tspan x="160" class="op">hlt</tspan></text>
+
+    <text x="0" y="164" class="asm lbl">0000000000401160 &lt;check_auth&gt;:</text>
+    <text y="182" class="asm"><tspan x="0" class="addr">401160:</tspan><tspan x="52" class="hex">55</tspan><tspan x="160" class="op">push</tspan><tspan x="208" class="reg">rbp</tspan></text>
+    <text y="198" class="asm"><tspan x="0" class="addr">401161:</tspan><tspan x="52" class="hex">48 89 e5</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">rbp, rsp</tspan></text>
+    <text y="214" class="asm"><tspan x="0" class="addr">401164:</tspan><tspan x="52" class="hex">48 83 ec 20</tspan><tspan x="160" class="op">sub</tspan><tspan x="208" class="reg">rsp, 0x20</tspan></text>
+    <text y="230" class="asm"><tspan x="0" class="addr">401168:</tspan><tspan x="52" class="hex">48 8d 3d 91 0e</tspan><tspan x="160" class="op">lea</tspan><tspan x="208" class="reg">rdi, [rip+0xe91]</tspan></text>
+    <text y="246" class="asm"><tspan x="0" class="addr">40116f:</tspan><tspan x="52" class="hex">e8 cc fe ff ff</tspan><tspan x="160" class="jmp">call</tspan><tspan x="208" class="addr">401040 &lt;strcmp&gt;</tspan></text>
+    <text y="262" class="asm"><tspan x="0" class="addr">401174:</tspan><tspan x="52" class="hex">85 c0</tspan><tspan x="160" class="op">test</tspan><tspan x="208" class="reg">eax, eax</tspan></text>
+    <text y="278" class="asm"><tspan x="0" class="addr">401176:</tspan><tspan x="52" class="hex">75 0e</tspan><tspan x="160" class="jmp">jne</tspan><tspan x="208" class="addr">401186</tspan></text>
+    <text y="294" class="asm"><tspan x="0" class="addr">401178:</tspan><tspan x="52" class="hex">b8 3b 00 00 00</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">eax, 0x3b</tspan></text>
+    <text y="310" class="asm"><tspan x="0" class="addr">40117d:</tspan><tspan x="52" class="hex">0f 05</tspan><tspan x="160" class="jmp">syscall</tspan><tspan x="216" class="cmt">; execve</tspan></text>
+    <text y="326" class="asm"><tspan x="0" class="addr">401186:</tspan><tspan x="52" class="hex">31 c0</tspan><tspan x="160" class="op">xor</tspan><tspan x="208" class="reg">eax, eax</tspan></text>
+    <text y="342" class="asm"><tspan x="0" class="addr">401188:</tspan><tspan x="52" class="hex">c9</tspan><tspan x="160" class="op">leave</tspan></text>
+    <text y="358" class="asm"><tspan x="0" class="addr">401189:</tspan><tspan x="52" class="hex">c3</tspan><tspan x="160" class="op">ret</tspan></text>
+  </g>
+
+  <!-- Column 2: offset disassembly & ROP gadgets -->
+  <g transform="translate(370, 56)">
+    <text x="0" y="0" class="asm lbl">0000000000401200 &lt;decrypt_buf&gt;:</text>
+    <text y="18"  class="asm"><tspan x="0" class="addr">401200:</tspan><tspan x="52" class="hex">48 31 c9</tspan><tspan x="160" class="op">xor</tspan><tspan x="208" class="reg">rcx, rcx</tspan></text>
+    <text y="34"  class="asm"><tspan x="0" class="addr">401203:</tspan><tspan x="52" class="hex">48 39 f1</tspan><tspan x="160" class="op">cmp</tspan><tspan x="208" class="reg">rcx, rsi</tspan></text>
+    <text y="50"  class="asm"><tspan x="0" class="addr">401206:</tspan><tspan x="52" class="hex">73 0d</tspan><tspan x="160" class="jmp">jae</tspan><tspan x="208" class="addr">401215</tspan></text>
+    <text y="66"  class="asm"><tspan x="0" class="addr">401208:</tspan><tspan x="52" class="hex">8a 04 0f</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">al, [rdi+rcx]</tspan></text>
+    <text y="82"  class="asm"><tspan x="0" class="addr">40120b:</tspan><tspan x="52" class="hex">34 5a</tspan><tspan x="160" class="op">xor</tspan><tspan x="208" class="reg">al, 0x5a</tspan></text>
+    <text y="98"  class="asm"><tspan x="0" class="addr">40120d:</tspan><tspan x="52" class="hex">88 04 0f</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">[rdi+rcx], al</tspan></text>
+    <text y="114" class="asm"><tspan x="0" class="addr">401210:</tspan><tspan x="52" class="hex">48 ff c1</tspan><tspan x="160" class="op">inc</tspan><tspan x="208" class="reg">rcx</tspan></text>
+    <text y="130" class="asm"><tspan x="0" class="addr">401213:</tspan><tspan x="52" class="hex">eb ee</tspan><tspan x="160" class="jmp">jmp</tspan><tspan x="208" class="addr">401203</tspan></text>
+    <text y="146" class="asm"><tspan x="0" class="addr">401215:</tspan><tspan x="52" class="hex">c3</tspan><tspan x="160" class="op">ret</tspan></text>
+
+    <text x="0" y="182" class="asm lbl">0000000000401280 &lt;gadgets&gt;:</text>
+    <text y="200" class="asm"><tspan x="0" class="addr">401280:</tspan><tspan x="52" class="hex">5f c3</tspan><tspan x="160" class="op">pop</tspan><tspan x="208" class="reg">rdi</tspan><tspan x="248" class="cmt">; ret</tspan></text>
+    <text y="216" class="asm"><tspan x="0" class="addr">401282:</tspan><tspan x="52" class="hex">5e 41 5f c3</tspan><tspan x="160" class="op">pop</tspan><tspan x="208" class="reg">rsi; r15</tspan><tspan x="268" class="cmt">; ret</tspan></text>
+    <text y="232" class="asm"><tspan x="0" class="addr">401286:</tspan><tspan x="52" class="hex">5a c3</tspan><tspan x="160" class="op">pop</tspan><tspan x="208" class="reg">rdx</tspan><tspan x="248" class="cmt">; ret</tspan></text>
+    <text y="248" class="asm"><tspan x="0" class="addr">401288:</tspan><tspan x="52" class="hex">90 90 90 90</tspan><tspan x="160" class="cmt">nop; nop; nop; nop</tspan></text>
+    <text y="264" class="asm"><tspan x="0" class="addr">40128c:</tspan><tspan x="52" class="hex">0f 05 c3</tspan><tspan x="160" class="jmp">syscall</tspan><tspan x="216" class="cmt">; ret</tspan></text>
+    <text y="280" class="asm"><tspan x="0" class="addr">40128f:</tspan><tspan x="52" class="hex">cc</tspan><tspan x="160" class="op">int3</tspan><tspan x="208" class="cmt">; trap</tspan></text>
+    <text y="296" class="asm"><tspan x="0" class="addr">401290:</tspan><tspan x="52" class="hex">48 8b 04 24</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">rax, [rsp]</tspan></text>
+    <text y="312" class="asm"><tspan x="0" class="addr">401294:</tspan><tspan x="52" class="hex">ff e0</tspan><tspan x="160" class="jmp">jmp</tspan><tspan x="208" class="reg">rax</tspan></text>
+  </g>
+</svg>
