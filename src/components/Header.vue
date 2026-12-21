@@ -51,7 +51,7 @@ function closeDrawer() {
   >
     <div flex items-center h-full gap-x-6>
       <a href="/" aria-label="Header Logo Image" font-bold text-xl>
-        UmmIt
+        UmmItKin
       </a>
       <button sm:hidden h-full flex items-center @click="toggleNavDrawer">
         <i i-ri-menu-2-fill />

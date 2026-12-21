@@ -1,6 +1,6 @@
 ---
 title: Verify
-description: The real domains tied to UmmIt Kin and this website.
+description: The real domains tied to UmmItKin and this website.
 ---
 
 This page is here to make one thing clear.

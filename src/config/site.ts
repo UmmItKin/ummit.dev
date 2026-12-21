@@ -1,12 +1,12 @@
 import type { NavLink, SocialLink } from '@/types'
 
 export const siteConfig = {
-  author: 'UmmIt Kin',
+  author: 'UmmItKin',
   github: 'UmmItKin',
-  title: 'UmmIt Kin',
-  subtitle: 'UmmIt Kin Personal website :)))))',
+  title: 'UmmItKin',
+  subtitle: 'UmmItKin Personal website :)))))',
   description:
-    'UmmIt Kin (Leon LAM, UmmIt) is a Hong Kong InfoSec student and GNU/Linux enthusiast writing about red teaming, CTF writeups, forensics, and UmmItOS.',
+    'UmmItKin (Leon LAM) is a Hong Kong InfoSec student and GNU/Linux enthusiast writing about red teaming, CTF writeups, forensics, and UmmItOS.',
   image: {
     src: '/avatar.webp',
     alt: 'Website Main Image',

@@ -7,7 +7,7 @@ const pages: Record<string, [string, string]> = {
   'certs': ['Page', 'Certifications'],
   'friends': ['Page', 'Friends'],
   'gear': ['Page', 'My Gear'],
-  'index': ['Home', 'UmmIt Kin Personal Website'],
+  'index': ['Home', 'UmmItKin Personal Website'],
   'infosec': ['InfoSec', 'InfoSec'],
   'links': ['Page', 'Links'],
   'md-style': ['Page', 'Markdown Style'],

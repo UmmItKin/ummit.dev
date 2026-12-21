@@ -2,7 +2,7 @@ This is an automatically triggered **Dead Man's** Switch notice.
 
 This site has not been rebuilt for more than **30 days**, and that means:
 
-UmmIt Kin has passed away, encountered an accident, or is facing a major event that prevents internet access. (I don't think so)
+UmmItKin has passed away, encountered an accident, or is facing a major event that prevents internet access. (I don't think so)
 
 I'm probably no longer in this life. Or let's say, you can't find me anymore. XD
 
