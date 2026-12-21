@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal website & blog — [ummit.dev](https://ummit.dev). Astro 7 + Vue 3 + UnoCSS + MDX, static SSG only. Forked from `astro-theme-vitesse` with extensive customizations. Requires **Node 24.x** (`engines` pinned; CI and the Docker deploy run the same version) and **Bun** (npm/yarn not supported).
+Personal website & blog — [ummit.dev](https://ummit.dev). Astro 7 + Vue 3 + UnoCSS + MDX, static SSG only. Forked from `astro-theme-vitesse` with extensive customizations. Requires **Node 24.x** (`engines` pinned; CI and the Docker deploy run the same version) and **Bun** (npm/yarn not supported). `mise.toml` pins both for local work, and `bun install` runs `mise install` through a `preinstall` script when mise is on the PATH. The script does nothing without mise, so CI and the Docker build are unaffected.
 
 `AGENTS.md` redirects here and to `.claude/rules/`. `graphify-out/`, `.opencode/` and `.codegraph/` are gitignored tool output, not source.
 
