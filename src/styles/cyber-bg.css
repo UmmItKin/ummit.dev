@@ -1,0 +1,40 @@
+.bg-cyber::before,
+.bg-cyber::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bg-cyber::before {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.03), transparent 70%), url('/bg-cyber.svg');
+  background-repeat: no-repeat, repeat;
+  background-position:
+    center top,
+    center top;
+  background-size:
+    auto,
+    700px 416px;
+  opacity: 0.28;
+  mask-image: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.85) 68%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+@media (min-width: 960px) {
+  .bg-cyber::before {
+    opacity: 1;
+  }
+
+  /* Keep left/right disassembly gutters crisp while softening the center reading column. */
+  .bg-cyber::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(13, 17, 23, 0.68) 22%,
+      rgba(13, 17, 23, 0.82) 50%,
+      rgba(13, 17, 23, 0.68) 78%,
+      transparent 100%
+    );
+  }
+}
