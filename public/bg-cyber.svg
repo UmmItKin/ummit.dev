@@ -5,13 +5,13 @@
         font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 10.5px;
       }
-      .lbl  { fill: #3fb950; fill-opacity: 0.30; }
-      .addr { fill: #58a6ff; fill-opacity: 0.30; }
-      .hex  { fill: #8b949e; fill-opacity: 0.19; }
-      .op   { fill: #e6edf3; fill-opacity: 0.27; }
-      .reg  { fill: #79c0ff; fill-opacity: 0.25; }
-      .jmp  { fill: #3fb950; fill-opacity: 0.32; }
-      .cmt  { fill: #8b949e; fill-opacity: 0.17; }
+      .lbl  { fill: #d0d7de; fill-opacity: 0.17; }
+      .addr { fill: #9ca3af; fill-opacity: 0.15; }
+      .hex  { fill: #6e7681; fill-opacity: 0.13; }
+      .op   { fill: #c9d1d9; fill-opacity: 0.16; }
+      .reg  { fill: #9ca3af; fill-opacity: 0.14; }
+      .jmp  { fill: #e6edf3; fill-opacity: 0.18; }
+      .cmt  { fill: #6e7681; fill-opacity: 0.11; }
     </style>
   </defs>
 
