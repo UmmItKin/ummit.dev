@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from '@/config'
+import { links, profile, siteConfig } from '@/config'
 import { analytics } from '@/config/analytics'
 import '@/styles/fonts.css'
 import '@/styles/global.css'
@@ -15,7 +15,38 @@ interface Props {
 
 const { description = siteConfig.description, image = siteConfig.image, pageType = 'website' } = Astro.props
 
-const title = [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ')
+const isHome = Astro.url.pathname === '/'
+const title =
+  isHome && Astro.props.title ? Astro.props.title : [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ')
+
+const personJsonLd = isHome
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: siteConfig.author,
+      alternateName: ['Leon LAM', 'UmmIt'],
+      url: new URL('/', Astro.site).href,
+      image: new URL(siteConfig.avatar, Astro.site).href,
+      jobTitle: 'Information Security Student & Red Team Enthusiast',
+      description: siteConfig.description,
+      sameAs: [
+        ...new Set(
+          [
+            ...siteConfig.socialLinks.map((l) => l.href),
+            ...(profile.badges.platforms ?? []).map((b) => b.href),
+            links.find((l) => l.text === 'AUR')?.href,
+            profile.badges.certifications?.find((b) => b.title === 'Credly')?.href,
+          ].filter((href): href is string => Boolean(href)),
+        ),
+      ],
+      memberOf: (profile.badges.teams ?? []).map((t) => ({
+        '@type': 'Organization',
+        name: t.title,
+        url: t.href,
+      })),
+      knowsAbout: ['Information Security', 'Red Teaming', 'CTF', 'GNU/Linux', 'UmmItOS'],
+    }).replace(/</g, '\\u003c')
+  : undefined
 
 const resolvedImage = image?.src
   ? {
@@ -63,6 +94,8 @@ function formatCanonicalURL(url: string | URL) {
 <meta property="twitter:description" content={description} />
 {resolvedImage?.src && <meta property="twitter:image" content={resolvedImage.src} />}
 {resolvedImage?.alt && <meta name="twitter:image:alt" content={resolvedImage?.alt} />}
+
+{personJsonLd && <script is:inline type="application/ld+json" set:html={personJsonLd} />}
 
 {analytics.enabled && analytics.src && analytics.websiteId && (
   <script is:inline defer src={analytics.src} data-website-id={analytics.websiteId}></script>
