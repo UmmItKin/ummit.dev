@@ -1,8 +1,7 @@
 import type { ProfileConfig } from '@/types'
 
 export const profile: ProfileConfig = {
-  name: 'UmmItKin =]',
-  taglineIcon: 'i-simple-icons-linux',
+  name: 'UmmItKin',
   intro:
     'HKer into InfoSec, GNU/Linux, and <a class="prose-link" href="https://www.residentevil.com/requiem/en-us/" target="_blank" rel="noopener noreferrer">Resident Evil</a>. Mostly Computer Forensics, Wireless Attacks, and Web Security these days, plus the occasional CVE hunt :D',
   subtagline: 'Aspiring to become a professional Red Team operator.',
