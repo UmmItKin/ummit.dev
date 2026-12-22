@@ -26,5 +26,5 @@ Preconditions:
 ## Gotchas
 
 - `verify.sh` cannot type, so results, keyboard movement and page changes need a browser driver such as `agent-browser`.
-- `bun dev` has no index and shows "Search failed".
+- `bun dev` searches the index of the last `bun run build`. Without one it asks for a build.
 - Pagefind returns loosely related posts for a word that is on no page. `Search.vue` drops those and shows "No results found".

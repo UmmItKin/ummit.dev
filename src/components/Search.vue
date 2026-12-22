@@ -10,6 +10,8 @@ interface PageData {
 }
 
 interface Pagefind {
+  destroy: () => Promise<void>
+  options: (options: { baseUrl: string }) => Promise<void>
   init: () => Promise<void>
   // Resolves to null when a newer call has replaced this one.
   debouncedSearch: (term: string, options: object, delay: number) => Promise<{
@@ -46,17 +48,31 @@ const matcher = computed(() => {
 })
 
 const status = computed(() => {
-  if (failed.value)
-    return 'Search failed'
+  if (failed.value) {
+    return import.meta.env.DEV
+      ? 'No search index yet. Run "bun run build" once.'
+      : 'Search failed'
+  }
   return found.value?.rows.length === 0
     ? 'No results found'
     : ''
 })
 
-function loadPagefind(): Promise<Pagefind> {
+let pagefind: Promise<Pagefind> | undefined
+
+async function startPagefind(): Promise<Pagefind> {
   // Written to dist/ after the Vite build, so the bundler must not resolve it.
-  const url = '/pagefind/pagefind.js'
-  return import(/* @vite-ignore */ url)
+  // The dev server has no index of its own and borrows the last build's.
+  const url = `${import.meta.env.DEV
+    ? '/dist'
+    : ''}/pagefind/pagefind.js`
+  const module: Pagefind = await import(/* @vite-ignore */ url)
+  // Start over, or a tab left open across a deploy keeps asking for index files
+  // that are gone and finds nothing.
+  await module.destroy()
+  await module.options({ baseUrl: '/' })
+  await module.init()
+  return module
 }
 
 function plain(text: string) {
@@ -99,7 +115,8 @@ watch(term, async (value) => {
     return
   }
   try {
-    const search = await (await loadPagefind()).debouncedSearch(value, {}, 100)
+    pagefind ??= startPagefind()
+    const search = await (await pagefind).debouncedSearch(value, {}, 100)
     const pages = await Promise.all((search?.results ?? []).slice(0, MAX_PAGES).map(result => result.data()))
     if (!search || value !== term.value)
       return
@@ -111,6 +128,7 @@ watch(term, async (value) => {
     list.value?.scrollTo(0, 0)
   }
   catch {
+    pagefind = undefined
     if (value !== term.value)
       return
     found.value = undefined
@@ -123,7 +141,8 @@ function open() {
   dialog.value?.showModal()
   input.value?.select()
   // Warm up while the visitor types. A failure shows on the first search.
-  loadPagefind().then(pagefind => pagefind.init()).catch(() => {})
+  pagefind = startPagefind()
+  pagefind.catch(() => {})
 }
 
 function close() {
