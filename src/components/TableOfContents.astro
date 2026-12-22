@@ -25,7 +25,10 @@ function itemOffset(depth: number): number {
 
 {shouldRender && (
   <>
-    <details class="toc-mobile not-prose mb-8 xl:hidden border-1 border-main rounded-md bg-neutral-500/5">
+    <details
+      class="toc-mobile not-prose mb-8 xl:hidden border-1 border-main rounded-md bg-neutral-500/5"
+      data-pagefind-ignore
+    >
       <summary class="cursor-pointer py-2 px-3 text-sm op-70 hover:op-100 transition-opacity duration-200 select-none">
         <span class="i-ri-list-unordered align-middle mr-1.5" />
         Table of contents
@@ -52,6 +55,7 @@ function itemOffset(depth: number): number {
       class="toc-desktop not-prose hidden xl:block fixed top-24 w-60 max-h-[calc(100vh-12rem)] overflow-y-auto z-10"
       style="left: calc(50% + 24rem + 2rem);"
       aria-label="Table of contents"
+      data-pagefind-ignore
     >
       <p class="text-xs op-50 uppercase tracking-wider mb-3 font-mono flex items-center gap-1.5">
         <span class="i-ri-menu-line text-base" />

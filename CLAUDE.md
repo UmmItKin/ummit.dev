@@ -24,7 +24,7 @@ This file holds what every session needs. Topic conventions live in `.claude/rul
 | `styles.md` | `uno.config.ts`, `.astro`/`.vue`/`.css` | Icon safelist, missing utilities, fonts, responsive pattern, CSS traps |
 | `counters.md` | view/like utils and components, `docs/firestore.rules` | Firestore REST counters |
 | `password-posts.md` | `PasswordPost.astro`, crypto utils, `rss.xml.ts` | Build-time post encryption |
-| `components.md` | `SkillRadar`, `DeadManSwitch`, `ConferenceHeatmap`, `Footer` | Per-component notes |
+| `components.md` | `SkillRadar`, `DeadManSwitch`, `Search`, `ConferenceHeatmap`, `Footer` | Per-component notes |
 
 A scoped rule only loads once a matching file is touched. **Before creating a new file, read the matching rule file yourself**: `content.md` before drafting a post or writeup, `routing.md` before adding a collection or page. Put a new convention in the matching rule file, not here.
 
@@ -35,7 +35,7 @@ Use **Bun only** (never npm/yarn):
 ```bash
 bun install      # install dependencies
 bun dev          # dev server on port 4321, --host enabled
-bun run build    # production build (also runs in pre-commit hook)
+bun run build    # production build + Pagefind search index (also runs in pre-commit hook)
 bun preview      # preview the production build locally
 bun lint         # eslint check only
 bun lint:fix     # auto-fix lint issues (runs in pre-commit hook on staged files)

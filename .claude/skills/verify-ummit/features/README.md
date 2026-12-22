@@ -31,6 +31,7 @@ Each file has an H1, one paragraph on what the visitor sees, then four H2s in th
 - [OG images](./og-images.md): the generated social card for posts and pages.
 - [RSS feed](./rss-feed.md): `/rss.xml`.
 - [Header](./header.md): sticky bar with the scroll progress line.
+- [Search](./search.md): the `Ctrl+K` dialog and its index.
 
 ## Not mapped
 

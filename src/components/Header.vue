@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useWindowScroll } from '@vueuse/core'
 import { computed, ref } from 'vue'
+import Search from '@/components/Search.vue'
 import { siteConfig } from '@/config'
 import { getLinkTarget } from '@/utils/link'
 
@@ -71,6 +72,7 @@ function closeDrawer() {
         </a>
       </nav>
       <div flex items-center gap-x-6>
+        <Search />
         <a
           v-for="link in socialLinks"
           :key="link.text"

@@ -97,16 +97,21 @@ function getOutdatedInfo(dateStr: string, lastmodStr?: string) {
       <span class="font-mono">&gt; z ../</span>
     </button>
   </div>
-  <article class="prose">
-    <h1>{title}</h1>
+  <article class="prose" data-pagefind-body>
+    <h1 data-pagefind-meta="title" data-pagefind-ignore>
+      {title}
+    </h1>
     <p class="op-50 mb-2">
-      {date && <time datetime={getDate(date)}>{date}</time>}
-      {lastmod && <span class="op-70"> · Updated: {lastmod}</span>}
-      {duration && <span> · {duration}</span>}
-      {tag && <span> · {tag}</span>}
+      <span data-pagefind-ignore>
+        {date && <time datetime={getDate(date)}>{date}</time>}
+        {lastmod && <span class="op-70"> · Updated: {lastmod}</span>}
+        {duration && <span> · {duration}</span>}
+        {tag && ' · '}
+      </span>
+      {tag && <span>{tag}</span>}
     </p>
     {githubUrl && (
-      <p class="op-50 text-sm mb-2 -mt-1">
+      <p class="op-50 text-sm mb-2 -mt-1" data-pagefind-ignore>
         <a class="prose-link inline-flex items-center gap-1" href={githubUrl} target="_blank" rel="noopener noreferrer">
           <i class="i-simple-icons-github" /> Source
         </a>
@@ -120,7 +125,7 @@ function getOutdatedInfo(dateStr: string, lastmodStr?: string) {
       const outdatedInfo = post.collection === 'blog' ? getOutdatedInfo(date, lastmod) : null
       return (
         outdatedInfo && (
-          <p class="op-60 text-sm flex items-center gap-1 mt-2">
+          <p class="op-60 text-sm flex items-center gap-1 mt-2" data-pagefind-ignore>
             <i class:list={[outdatedInfo.icon, outdatedInfo.color]} />
             <span>{outdatedInfo.message}</span>
           </p>

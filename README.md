@@ -29,6 +29,7 @@ Built on top of the original Vitesse theme:
 - **6 content collections** — `blog`, `infosec`, `ctf`, `musings`, `research`, `pages`
 - **Auto OG images** — a unique Open Graph image per page and per post, rendered with Satori
 - **View and like counters** — serverless, talking straight to the Firestore REST API with no SDK and no API key
+- **Full-text search** — `Ctrl+K` searches every post, using a [Pagefind](https://pagefind.app/) index made at build time
 - **Password-protected posts** — bodies encrypted at build time, unlocked in the browser (see below)
 - **Share dialog** on every post, with a copy-link fallback that works on Android
 - **Build freshness stamp** — the footer shows the deployed commit and checks it against GitHub

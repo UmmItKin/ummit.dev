@@ -56,6 +56,8 @@ export default defineConfig({
     'text-emerald-400',
     'text-yellow-500',
     'i-ri-rss-line',
+    'i-ri-search-line',
+    'i-ri-hashtag',
     'i-ri-book-2-line',
     'i-ri-file-user-line',
     'i-ri-signal-tower-line',
