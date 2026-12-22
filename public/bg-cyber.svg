@@ -1,68 +1,181 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="416" viewBox="0 0 700 416" fill="none">
-  <defs>
-    <style>
-      .asm {
-        font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 10.5px;
-      }
-      .lbl  { fill: #d0d7de; fill-opacity: 0.17; }
-      .addr { fill: #9ca3af; fill-opacity: 0.15; }
-      .hex  { fill: #6e7681; fill-opacity: 0.13; }
-      .op   { fill: #c9d1d9; fill-opacity: 0.16; }
-      .reg  { fill: #9ca3af; fill-opacity: 0.14; }
-      .jmp  { fill: #e6edf3; fill-opacity: 0.18; }
-      .cmt  { fill: #6e7681; fill-opacity: 0.11; }
-    </style>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5d646d">
+  <!-- Output of objdump -d -M intel on a small static crackme. Rows are 17px, each column is 374px wide.
+       cyber-bg.css places #left and #right beside the article and lights #step one row at a time. -->
+  <style>
+    text { font-variant-ligatures: none; }
+    .l, .j { fill: #9ba0a6; } /* labels, control flow */
+    .o { fill: #858b92; } /* other mnemonics */
+    .a { fill: #4a515a; } /* addresses, comments */
+    .h { fill: #323840; } /* opcode bytes */
+  </style>
+  <view id="left" viewBox="0 0 374 1377" />
+  <view id="right" viewBox="374 0 374 1343" />
+  <view id="step" viewBox="748 0 374 119" />
 
-  <!-- Column 1: x86-64 disassembly listing -->
-  <g transform="translate(20, 22)">
-    <text x="0" y="0" class="asm lbl">0000000000401000 &lt;_start&gt;:</text>
-    <text y="18"  class="asm"><tspan x="0" class="addr">401000:</tspan><tspan x="52" class="hex">f3 0f 1e fa</tspan><tspan x="160" class="op">endbr64</tspan></text>
-    <text y="34"  class="asm"><tspan x="0" class="addr">401004:</tspan><tspan x="52" class="hex">31 ed</tspan><tspan x="160" class="op">xor</tspan><tspan x="208" class="reg">ebp, ebp</tspan></text>
-    <text y="50"  class="asm"><tspan x="0" class="addr">401006:</tspan><tspan x="52" class="hex">49 89 d1</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">r9, rdx</tspan></text>
-    <text y="66"  class="asm"><tspan x="0" class="addr">401009:</tspan><tspan x="52" class="hex">5e</tspan><tspan x="160" class="op">pop</tspan><tspan x="208" class="reg">rsi</tspan></text>
-    <text y="82"  class="asm"><tspan x="0" class="addr">40100a:</tspan><tspan x="52" class="hex">48 89 e2</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">rdx, rsp</tspan></text>
-    <text y="98"  class="asm"><tspan x="0" class="addr">40100d:</tspan><tspan x="52" class="hex">48 83 e4 f0</tspan><tspan x="160" class="op">and</tspan><tspan x="208" class="reg">rsp, -0x10</tspan></text>
-    <text y="114" class="asm"><tspan x="0" class="addr">401011:</tspan><tspan x="52" class="hex">e8 4a 01 00 00</tspan><tspan x="160" class="jmp">call</tspan><tspan x="208" class="addr">401160 &lt;main&gt;</tspan></text>
-    <text y="130" class="asm"><tspan x="0" class="addr">401016:</tspan><tspan x="52" class="hex">f4</tspan><tspan x="160" class="op">hlt</tspan></text>
-
-    <text x="0" y="164" class="asm lbl">0000000000401160 &lt;check_auth&gt;:</text>
-    <text y="182" class="asm"><tspan x="0" class="addr">401160:</tspan><tspan x="52" class="hex">55</tspan><tspan x="160" class="op">push</tspan><tspan x="208" class="reg">rbp</tspan></text>
-    <text y="198" class="asm"><tspan x="0" class="addr">401161:</tspan><tspan x="52" class="hex">48 89 e5</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">rbp, rsp</tspan></text>
-    <text y="214" class="asm"><tspan x="0" class="addr">401164:</tspan><tspan x="52" class="hex">48 83 ec 20</tspan><tspan x="160" class="op">sub</tspan><tspan x="208" class="reg">rsp, 0x20</tspan></text>
-    <text y="230" class="asm"><tspan x="0" class="addr">401168:</tspan><tspan x="52" class="hex">48 8d 3d 91 0e</tspan><tspan x="160" class="op">lea</tspan><tspan x="208" class="reg">rdi, [rip+0xe91]</tspan></text>
-    <text y="246" class="asm"><tspan x="0" class="addr">40116f:</tspan><tspan x="52" class="hex">e8 cc fe ff ff</tspan><tspan x="160" class="jmp">call</tspan><tspan x="208" class="addr">401040 &lt;strcmp&gt;</tspan></text>
-    <text y="262" class="asm"><tspan x="0" class="addr">401174:</tspan><tspan x="52" class="hex">85 c0</tspan><tspan x="160" class="op">test</tspan><tspan x="208" class="reg">eax, eax</tspan></text>
-    <text y="278" class="asm"><tspan x="0" class="addr">401176:</tspan><tspan x="52" class="hex">75 0e</tspan><tspan x="160" class="jmp">jne</tspan><tspan x="208" class="addr">401186</tspan></text>
-    <text y="294" class="asm"><tspan x="0" class="addr">401178:</tspan><tspan x="52" class="hex">b8 3b 00 00 00</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">eax, 0x3b</tspan></text>
-    <text y="310" class="asm"><tspan x="0" class="addr">40117d:</tspan><tspan x="52" class="hex">0f 05</tspan><tspan x="160" class="jmp">syscall</tspan><tspan x="216" class="cmt">; execve</tspan></text>
-    <text y="326" class="asm"><tspan x="0" class="addr">401186:</tspan><tspan x="52" class="hex">31 c0</tspan><tspan x="160" class="op">xor</tspan><tspan x="208" class="reg">eax, eax</tspan></text>
-    <text y="342" class="asm"><tspan x="0" class="addr">401188:</tspan><tspan x="52" class="hex">c9</tspan><tspan x="160" class="op">leave</tspan></text>
-    <text y="358" class="asm"><tspan x="0" class="addr">401189:</tspan><tspan x="52" class="hex">c3</tspan><tspan x="160" class="op">ret</tspan></text>
+  <g transform="translate(26)">
+    <text y="13" class="l">0000000000401000 &lt;_start&gt;:</text>
+    <text y="30"><tspan class="a">401000:</tspan><tspan x="58" class="h">f3 0f 1e fa</tspan><tspan x="162" class="o">endbr64</tspan></text>
+    <text y="47"><tspan class="a">401004:</tspan><tspan x="58" class="h">31 ed</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">ebp, ebp</tspan></text>
+    <text y="64"><tspan class="a">401006:</tspan><tspan x="58" class="h">49 89 d1</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">r9, rdx</tspan></text>
+    <text y="81"><tspan class="a">401009:</tspan><tspan x="58" class="h">5e</tspan><tspan x="162" class="o">pop</tspan><tspan x="214">rsi</tspan></text>
+    <text y="98"><tspan class="a">40100a:</tspan><tspan x="58" class="h">48 89 e2</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">rdx, rsp</tspan></text>
+    <text y="115"><tspan class="a">40100d:</tspan><tspan x="58" class="h">48 83 e4 f0</tspan><tspan x="162" class="o">and</tspan><tspan x="214">rsp, -0x10</tspan></text>
+    <text y="132"><tspan class="a">401011:</tspan><tspan x="58" class="h">e8 aa 00 00 00</tspan><tspan x="162" class="j">call</tspan><tspan x="214">4010c0 &lt;main&gt;</tspan></text>
+    <text y="149"><tspan class="a">401016:</tspan><tspan x="58" class="h">f4</tspan><tspan x="162" class="o">hlt</tspan></text>
+    <text y="183" class="l">0000000000401020 &lt;decrypt_buf&gt;:</text>
+    <text y="200"><tspan class="a">401020:</tspan><tspan x="58" class="h">48 31 c9</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">rcx, rcx</tspan></text>
+    <text y="217"><tspan class="a">401023:</tspan><tspan x="58" class="h">48 39 f1</tspan><tspan x="162" class="o">cmp</tspan><tspan x="214">rcx, rsi</tspan></text>
+    <text y="234"><tspan class="a">401026:</tspan><tspan x="58" class="h">73 0d</tspan><tspan x="162" class="j">jae</tspan><tspan x="214">401035</tspan></text>
+    <text y="251"><tspan class="a">401028:</tspan><tspan x="58" class="h">8a 04 0f</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">al, [rdi+rcx]</tspan></text>
+    <text y="268"><tspan class="a">40102b:</tspan><tspan x="58" class="h">34 5a</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">al, 0x5a</tspan></text>
+    <text y="285"><tspan class="a">40102d:</tspan><tspan x="58" class="h">88 04 0f</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">[rdi+rcx], al</tspan></text>
+    <text y="302"><tspan class="a">401030:</tspan><tspan x="58" class="h">48 ff c1</tspan><tspan x="162" class="o">inc</tspan><tspan x="214">rcx</tspan></text>
+    <text y="319"><tspan class="a">401033:</tspan><tspan x="58" class="h">eb ee</tspan><tspan x="162" class="j">jmp</tspan><tspan x="214">401023</tspan></text>
+    <text y="336"><tspan class="a">401035:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="370" class="l">0000000000401040 &lt;check_auth&gt;:</text>
+    <text y="387"><tspan class="a">401040:</tspan><tspan x="58" class="h">55</tspan><tspan x="162" class="o">push</tspan><tspan x="214">rbp</tspan></text>
+    <text y="404"><tspan class="a">401041:</tspan><tspan x="58" class="h">48 89 e5</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">rbp, rsp</tspan></text>
+    <text y="421"><tspan class="a">401044:</tspan><tspan x="58" class="h">53</tspan><tspan x="162" class="o">push</tspan><tspan x="214">rbx</tspan></text>
+    <text y="438"><tspan class="a">401045:</tspan><tspan x="58" class="h">50</tspan><tspan x="162" class="o">push</tspan><tspan x="214">rax</tspan></text>
+    <text y="455"><tspan class="a">401046:</tspan><tspan x="58" class="h">48 89 fb</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">rbx, rdi</tspan></text>
+    <text y="472"><tspan class="a">401049:</tspan><tspan x="58" class="h">bf 00 30 40 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">edi, 0x403000</tspan></text>
+    <text y="489"><tspan class="a">40104e:</tspan><tspan x="58" class="h">be 18 00 00 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">esi, 0x18</tspan></text>
+    <text y="506"><tspan class="a">401053:</tspan><tspan x="58" class="h">e8 c8 ff ff ff</tspan><tspan x="162" class="j">call</tspan><tspan x="214">401020 &lt;decrypt_buf&gt;</tspan></text>
+    <text y="523"><tspan class="a">401058:</tspan><tspan x="58" class="h">48 89 df</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">rdi, rbx</tspan></text>
+    <text y="540"><tspan class="a">40105b:</tspan><tspan x="58" class="h">be 00 30 40 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">esi, 0x403000</tspan></text>
+    <text y="557"><tspan class="a">401060:</tspan><tspan x="58" class="h">e8 1b 00 00 00</tspan><tspan x="162" class="j">call</tspan><tspan x="214">401080 &lt;strcmp&gt;</tspan></text>
+    <text y="574"><tspan class="a">401065:</tspan><tspan x="58" class="h">85 c0</tspan><tspan x="162" class="o">test</tspan><tspan x="214">eax, eax</tspan></text>
+    <text y="591"><tspan class="a">401067:</tspan><tspan x="58" class="h">0f 94 c0</tspan><tspan x="162" class="o">sete</tspan><tspan x="214">al</tspan></text>
+    <text y="608"><tspan class="a">40106a:</tspan><tspan x="58" class="h">0f b6 c0</tspan><tspan x="162" class="o">movzx</tspan><tspan x="214">eax, al</tspan></text>
+    <text y="625"><tspan class="a">40106d:</tspan><tspan x="58" class="h">5a</tspan><tspan x="162" class="o">pop</tspan><tspan x="214">rdx</tspan></text>
+    <text y="642"><tspan class="a">40106e:</tspan><tspan x="58" class="h">5b</tspan><tspan x="162" class="o">pop</tspan><tspan x="214">rbx</tspan></text>
+    <text y="659"><tspan class="a">40106f:</tspan><tspan x="58" class="h">c9</tspan><tspan x="162" class="o">leave</tspan></text>
+    <text y="676"><tspan class="a">401070:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="710" class="l">0000000000401080 &lt;strcmp&gt;:</text>
+    <text y="727"><tspan class="a">401080:</tspan><tspan x="58" class="h">31 c9</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">ecx, ecx</tspan></text>
+    <text y="744"><tspan class="a">401082:</tspan><tspan x="58" class="h">8a 04 0f</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">al, [rdi+rcx]</tspan></text>
+    <text y="761"><tspan class="a">401085:</tspan><tspan x="58" class="h">8a 14 0e</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">dl, [rsi+rcx]</tspan></text>
+    <text y="778"><tspan class="a">401088:</tspan><tspan x="58" class="h">38 d0</tspan><tspan x="162" class="o">cmp</tspan><tspan x="214">al, dl</tspan></text>
+    <text y="795"><tspan class="a">40108a:</tspan><tspan x="58" class="h">75 0a</tspan><tspan x="162" class="j">jne</tspan><tspan x="214">401096</tspan></text>
+    <text y="812"><tspan class="a">40108c:</tspan><tspan x="58" class="h">48 ff c1</tspan><tspan x="162" class="o">inc</tspan><tspan x="214">rcx</tspan></text>
+    <text y="829"><tspan class="a">40108f:</tspan><tspan x="58" class="h">84 c0</tspan><tspan x="162" class="o">test</tspan><tspan x="214">al, al</tspan></text>
+    <text y="846"><tspan class="a">401091:</tspan><tspan x="58" class="h">75 ef</tspan><tspan x="162" class="j">jne</tspan><tspan x="214">401082</tspan></text>
+    <text y="863"><tspan class="a">401093:</tspan><tspan x="58" class="h">31 c0</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">eax, eax</tspan></text>
+    <text y="880"><tspan class="a">401095:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="897"><tspan class="a">401096:</tspan><tspan x="58" class="h">29 d0</tspan><tspan x="162" class="o">sub</tspan><tspan x="214">eax, edx</tspan></text>
+    <text y="914"><tspan class="a">401098:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="948" class="l">00000000004010a0 &lt;gadgets&gt;:</text>
+    <text y="965"><tspan class="a">4010a0:</tspan><tspan x="58" class="h">5f</tspan><tspan x="162" class="o">pop</tspan><tspan x="214">rdi</tspan></text>
+    <text y="982"><tspan class="a">4010a1:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="999"><tspan class="a">4010a2:</tspan><tspan x="58" class="h">5e</tspan><tspan x="162" class="o">pop</tspan><tspan x="214">rsi</tspan></text>
+    <text y="1016"><tspan class="a">4010a3:</tspan><tspan x="58" class="h">41 5f</tspan><tspan x="162" class="o">pop</tspan><tspan x="214">r15</tspan></text>
+    <text y="1033"><tspan class="a">4010a5:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="1050"><tspan class="a">4010a6:</tspan><tspan x="58" class="h">5a</tspan><tspan x="162" class="o">pop</tspan><tspan x="214">rdx</tspan></text>
+    <text y="1067"><tspan class="a">4010a7:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="1084"><tspan class="a">4010a8:</tspan><tspan x="58" class="h">58</tspan><tspan x="162" class="o">pop</tspan><tspan x="214">rax</tspan></text>
+    <text y="1101"><tspan class="a">4010a9:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="1118"><tspan class="a">4010aa:</tspan><tspan x="58" class="h">0f 05</tspan><tspan x="162" class="j">syscall</tspan></text>
+    <text y="1135"><tspan class="a">4010ac:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="1152"><tspan class="a">4010ad:</tspan><tspan x="58" class="h">c9</tspan><tspan x="162" class="o">leave</tspan></text>
+    <text y="1169"><tspan class="a">4010ae:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="1186"><tspan class="a">4010af:</tspan><tspan x="58" class="h">ff e4</tspan><tspan x="162" class="j">jmp</tspan><tspan x="214">rsp</tspan></text>
+    <text y="1203"><tspan class="a">4010b1:</tspan><tspan x="58" class="h">48 94</tspan><tspan x="162" class="o">xchg</tspan><tspan x="214">rsp, rax</tspan></text>
+    <text y="1220"><tspan class="a">4010b3:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="1237"><tspan class="a">4010b4:</tspan><tspan x="58" class="h">90</tspan><tspan x="162" class="o">nop</tspan></text>
+    <text y="1254"><tspan class="a">4010b5:</tspan><tspan x="58" class="h">90</tspan><tspan x="162" class="o">nop</tspan></text>
+    <text y="1271"><tspan class="a">4010b6:</tspan><tspan x="58" class="h">cc</tspan><tspan x="162" class="o">int3</tspan></text>
+    <text y="1288"><tspan class="a">4010b7:</tspan><tspan x="58" class="h">48 8b 04 24</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">rax, [rsp]</tspan></text>
+    <text y="1305"><tspan class="a">4010bb:</tspan><tspan x="58" class="h">ff e0</tspan><tspan x="162" class="j">jmp</tspan><tspan x="214">rax</tspan></text>
+    <text y="1322"><tspan class="a">4010bd:</tspan><tspan x="58" class="h">cc</tspan><tspan x="162" class="o">int3</tspan></text>
+    <text y="1339"><tspan class="a">4010be:</tspan><tspan x="58" class="h">cc</tspan><tspan x="162" class="o">int3</tspan></text>
+    <text y="1356"><tspan class="a">4010bf:</tspan><tspan x="58" class="h">cc</tspan><tspan x="162" class="o">int3</tspan></text>
   </g>
 
-  <!-- Column 2: offset disassembly & ROP gadgets -->
-  <g transform="translate(370, 56)">
-    <text x="0" y="0" class="asm lbl">0000000000401200 &lt;decrypt_buf&gt;:</text>
-    <text y="18"  class="asm"><tspan x="0" class="addr">401200:</tspan><tspan x="52" class="hex">48 31 c9</tspan><tspan x="160" class="op">xor</tspan><tspan x="208" class="reg">rcx, rcx</tspan></text>
-    <text y="34"  class="asm"><tspan x="0" class="addr">401203:</tspan><tspan x="52" class="hex">48 39 f1</tspan><tspan x="160" class="op">cmp</tspan><tspan x="208" class="reg">rcx, rsi</tspan></text>
-    <text y="50"  class="asm"><tspan x="0" class="addr">401206:</tspan><tspan x="52" class="hex">73 0d</tspan><tspan x="160" class="jmp">jae</tspan><tspan x="208" class="addr">401215</tspan></text>
-    <text y="66"  class="asm"><tspan x="0" class="addr">401208:</tspan><tspan x="52" class="hex">8a 04 0f</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">al, [rdi+rcx]</tspan></text>
-    <text y="82"  class="asm"><tspan x="0" class="addr">40120b:</tspan><tspan x="52" class="hex">34 5a</tspan><tspan x="160" class="op">xor</tspan><tspan x="208" class="reg">al, 0x5a</tspan></text>
-    <text y="98"  class="asm"><tspan x="0" class="addr">40120d:</tspan><tspan x="52" class="hex">88 04 0f</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">[rdi+rcx], al</tspan></text>
-    <text y="114" class="asm"><tspan x="0" class="addr">401210:</tspan><tspan x="52" class="hex">48 ff c1</tspan><tspan x="160" class="op">inc</tspan><tspan x="208" class="reg">rcx</tspan></text>
-    <text y="130" class="asm"><tspan x="0" class="addr">401213:</tspan><tspan x="52" class="hex">eb ee</tspan><tspan x="160" class="jmp">jmp</tspan><tspan x="208" class="addr">401203</tspan></text>
-    <text y="146" class="asm"><tspan x="0" class="addr">401215:</tspan><tspan x="52" class="hex">c3</tspan><tspan x="160" class="op">ret</tspan></text>
+  <g transform="translate(394)">
+    <text y="13" class="l">00000000004010c0 &lt;main&gt;:</text>
+    <text y="30"><tspan class="a">4010c0:</tspan><tspan x="58" class="h">55</tspan><tspan x="162" class="o">push</tspan><tspan x="214">rbp</tspan></text>
+    <text y="47"><tspan class="a">4010c1:</tspan><tspan x="58" class="h">48 89 e5</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">rbp, rsp</tspan></text>
+    <text y="64"><tspan class="a">4010c4:</tspan><tspan x="58" class="h">48 83 ec 40</tspan><tspan x="162" class="o">sub</tspan><tspan x="214">rsp, 0x40</tspan></text>
+    <text y="81"><tspan class="a">4010c8:</tspan><tspan x="58" class="h">e8 43 00 00 00</tspan><tspan x="162" class="j">call</tspan><tspan x="214">401110 &lt;anti_debug&gt;</tspan></text>
+    <text y="98"><tspan class="a">4010cd:</tspan><tspan x="58" class="h">bf 00 20 40 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">edi, 0x402000</tspan></text>
+    <text y="115"><tspan class="a">4010d2:</tspan><tspan x="58" class="h">e8 99 00 00 00</tspan><tspan x="162" class="j">call</tspan><tspan x="214">401170 &lt;print&gt;</tspan></text>
+    <text y="132"><tspan class="a">4010d7:</tspan><tspan x="58" class="h">48 8d 7d c0</tspan><tspan x="162" class="o">lea</tspan><tspan x="214">rdi, [rbp-0x40]</tspan></text>
+    <text y="149"><tspan class="a">4010db:</tspan><tspan x="58" class="h">be 40 00 00 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">esi, 0x40</tspan></text>
+    <text y="166"><tspan class="a">4010e0:</tspan><tspan x="58" class="h">e8 6b 00 00 00</tspan><tspan x="162" class="j">call</tspan><tspan x="214">401150 &lt;read_line&gt;</tspan></text>
+    <text y="183"><tspan class="a">4010e5:</tspan><tspan x="58" class="h">48 8d 7d c0</tspan><tspan x="162" class="o">lea</tspan><tspan x="214">rdi, [rbp-0x40]</tspan></text>
+    <text y="200"><tspan class="a">4010e9:</tspan><tspan x="58" class="h">e8 52 ff ff ff</tspan><tspan x="162" class="j">call</tspan><tspan x="214">401040 &lt;check_auth&gt;</tspan></text>
+    <text y="217"><tspan class="a">4010ee:</tspan><tspan x="58" class="h">85 c0</tspan><tspan x="162" class="o">test</tspan><tspan x="214">eax, eax</tspan></text>
+    <text y="234"><tspan class="a">4010f0:</tspan><tspan x="58" class="h">74 05</tspan><tspan x="162" class="j">je</tspan><tspan x="214">4010f7</tspan></text>
+    <text y="251"><tspan class="a">4010f2:</tspan><tspan x="58" class="h">e8 99 00 00 00</tspan><tspan x="162" class="j">call</tspan><tspan x="214">401190 &lt;spawn_shell&gt;</tspan></text>
+    <text y="268"><tspan class="a">4010f7:</tspan><tspan x="58" class="h">bf 07 20 40 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">edi, 0x402007</tspan></text>
+    <text y="285"><tspan class="a">4010fc:</tspan><tspan x="58" class="h">e8 6f 00 00 00</tspan><tspan x="162" class="j">call</tspan><tspan x="214">401170 &lt;print&gt;</tspan></text>
+    <text y="302"><tspan class="a">401101:</tspan><tspan x="58" class="h">bf 01 00 00 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">edi, 0x1</tspan></text>
+    <text y="319"><tspan class="a">401106:</tspan><tspan x="58" class="h">b8 3c 00 00 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">eax, 0x3c</tspan></text>
+    <text y="336"><tspan class="a">40110b:</tspan><tspan x="58" class="h">0f 05</tspan><tspan x="162" class="j">syscall</tspan><tspan x="214" class="a">; exit</tspan></text>
+    <text y="353"><tspan class="a">40110d:</tspan><tspan x="58" class="h">0f 0b</tspan><tspan x="162" class="o">ud2</tspan></text>
+    <text y="387" class="l">0000000000401110 &lt;anti_debug&gt;:</text>
+    <text y="404"><tspan class="a">401110:</tspan><tspan x="58" class="h">31 ff</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">edi, edi</tspan></text>
+    <text y="421"><tspan class="a">401112:</tspan><tspan x="58" class="h">31 f6</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">esi, esi</tspan></text>
+    <text y="438"><tspan class="a">401114:</tspan><tspan x="58" class="h">31 d2</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">edx, edx</tspan></text>
+    <text y="455"><tspan class="a">401116:</tspan><tspan x="58" class="h">45 31 d2</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">r10d, r10d</tspan></text>
+    <text y="472"><tspan class="a">401119:</tspan><tspan x="58" class="h">b8 65 00 00 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">eax, 0x65</tspan></text>
+    <text y="489"><tspan class="a">40111e:</tspan><tspan x="58" class="h">0f 05</tspan><tspan x="162" class="j">syscall</tspan><tspan x="214" class="a">; ptrace</tspan></text>
+    <text y="506"><tspan class="a">401120:</tspan><tspan x="58" class="h">48 85 c0</tspan><tspan x="162" class="o">test</tspan><tspan x="214">rax, rax</tspan></text>
+    <text y="523"><tspan class="a">401123:</tspan><tspan x="58" class="h">78 10</tspan><tspan x="162" class="j">js</tspan><tspan x="214">401135</tspan></text>
+    <text y="540"><tspan class="a">401125:</tspan><tspan x="58" class="h">0f 31</tspan><tspan x="162" class="o">rdtsc</tspan></text>
+    <text y="557"><tspan class="a">401127:</tspan><tspan x="58" class="h">41 89 c0</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">r8d, eax</tspan></text>
+    <text y="574"><tspan class="a">40112a:</tspan><tspan x="58" class="h">0f 31</tspan><tspan x="162" class="o">rdtsc</tspan></text>
+    <text y="591"><tspan class="a">40112c:</tspan><tspan x="58" class="h">44 29 c0</tspan><tspan x="162" class="o">sub</tspan><tspan x="214">eax, r8d</tspan></text>
+    <text y="608"><tspan class="a">40112f:</tspan><tspan x="58" class="h">c1 e8 10</tspan><tspan x="162" class="o">shr</tspan><tspan x="214">eax, 0x10</tspan></text>
+    <text y="625"><tspan class="a">401132:</tspan><tspan x="58" class="h">75 01</tspan><tspan x="162" class="j">jne</tspan><tspan x="214">401135</tspan></text>
+    <text y="642"><tspan class="a">401134:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="659"><tspan class="a">401135:</tspan><tspan x="58" class="h">bf 01 00 00 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">edi, 0x1</tspan></text>
+    <text y="676"><tspan class="a">40113a:</tspan><tspan x="58" class="h">b8 e7 00 00 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">eax, 0xe7</tspan></text>
+    <text y="693"><tspan class="a">40113f:</tspan><tspan x="58" class="h">0f 05</tspan><tspan x="162" class="j">syscall</tspan><tspan x="214" class="a">; exit_group</tspan></text>
+    <text y="710"><tspan class="a">401141:</tspan><tspan x="58" class="h">0f 0b</tspan><tspan x="162" class="o">ud2</tspan></text>
+    <text y="744" class="l">0000000000401150 &lt;read_line&gt;:</text>
+    <text y="761"><tspan class="a">401150:</tspan><tspan x="58" class="h">53</tspan><tspan x="162" class="o">push</tspan><tspan x="214">rbx</tspan></text>
+    <text y="778"><tspan class="a">401151:</tspan><tspan x="58" class="h">48 89 fb</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">rbx, rdi</tspan></text>
+    <text y="795"><tspan class="a">401154:</tspan><tspan x="58" class="h">89 f2</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">edx, esi</tspan></text>
+    <text y="812"><tspan class="a">401156:</tspan><tspan x="58" class="h">48 89 fe</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">rsi, rdi</tspan></text>
+    <text y="829"><tspan class="a">401159:</tspan><tspan x="58" class="h">31 ff</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">edi, edi</tspan></text>
+    <text y="846"><tspan class="a">40115b:</tspan><tspan x="58" class="h">31 c0</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">eax, eax</tspan></text>
+    <text y="863"><tspan class="a">40115d:</tspan><tspan x="58" class="h">0f 05</tspan><tspan x="162" class="j">syscall</tspan><tspan x="214" class="a">; read</tspan></text>
+    <text y="880"><tspan class="a">40115f:</tspan><tspan x="58" class="h">48 ff c8</tspan><tspan x="162" class="o">dec</tspan><tspan x="214">rax</tspan></text>
+    <text y="897"><tspan class="a">401162:</tspan><tspan x="58" class="h">c6 04 03 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">[rbx+rax], 0x0</tspan></text>
+    <text y="914"><tspan class="a">401166:</tspan><tspan x="58" class="h">5b</tspan><tspan x="162" class="o">pop</tspan><tspan x="214">rbx</tspan></text>
+    <text y="931"><tspan class="a">401167:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="965" class="l">0000000000401170 &lt;print&gt;:</text>
+    <text y="982"><tspan class="a">401170:</tspan><tspan x="58" class="h">48 89 fe</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">rsi, rdi</tspan></text>
+    <text y="999"><tspan class="a">401173:</tspan><tspan x="58" class="h">31 d2</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">edx, edx</tspan></text>
+    <text y="1016"><tspan class="a">401175:</tspan><tspan x="58" class="h">80 3c 16 00</tspan><tspan x="162" class="o">cmp</tspan><tspan x="214">[rsi+rdx], 0x0</tspan></text>
+    <text y="1033"><tspan class="a">401179:</tspan><tspan x="58" class="h">74 05</tspan><tspan x="162" class="j">je</tspan><tspan x="214">401180</tspan></text>
+    <text y="1050"><tspan class="a">40117b:</tspan><tspan x="58" class="h">48 ff c2</tspan><tspan x="162" class="o">inc</tspan><tspan x="214">rdx</tspan></text>
+    <text y="1067"><tspan class="a">40117e:</tspan><tspan x="58" class="h">eb f5</tspan><tspan x="162" class="j">jmp</tspan><tspan x="214">401175</tspan></text>
+    <text y="1084"><tspan class="a">401180:</tspan><tspan x="58" class="h">bf 01 00 00 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">edi, 0x1</tspan></text>
+    <text y="1101"><tspan class="a">401185:</tspan><tspan x="58" class="h">89 f8</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">eax, edi</tspan></text>
+    <text y="1118"><tspan class="a">401187:</tspan><tspan x="58" class="h">0f 05</tspan><tspan x="162" class="j">syscall</tspan><tspan x="214" class="a">; write</tspan></text>
+    <text y="1135"><tspan class="a">401189:</tspan><tspan x="58" class="h">c3</tspan><tspan x="162" class="j">ret</tspan></text>
+    <text y="1169" class="l">0000000000401190 &lt;spawn_shell&gt;:</text>
+    <text y="1186"><tspan class="a">401190:</tspan><tspan x="58" class="h">31 f6</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">esi, esi</tspan></text>
+    <text y="1203"><tspan class="a">401192:</tspan><tspan x="58" class="h">56</tspan><tspan x="162" class="o">push</tspan><tspan x="214">rsi</tspan></text>
+    <text y="1220"><tspan class="a">401193:</tspan><tspan x="58" class="h">bf 0f 20 40 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">edi, 0x40200f</tspan></text>
+    <text y="1237"><tspan class="a">401198:</tspan><tspan x="58" class="h">57</tspan><tspan x="162" class="o">push</tspan><tspan x="214">rdi</tspan></text>
+    <text y="1254"><tspan class="a">401199:</tspan><tspan x="58" class="h">48 89 e6</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">rsi, rsp</tspan></text>
+    <text y="1271"><tspan class="a">40119c:</tspan><tspan x="58" class="h">31 d2</tspan><tspan x="162" class="o">xor</tspan><tspan x="214">edx, edx</tspan></text>
+    <text y="1288"><tspan class="a">40119e:</tspan><tspan x="58" class="h">b8 3b 00 00 00</tspan><tspan x="162" class="o">mov</tspan><tspan x="214">eax, 0x3b</tspan></text>
+    <text y="1305"><tspan class="a">4011a3:</tspan><tspan x="58" class="h">0f 05</tspan><tspan x="162" class="j">syscall</tspan><tspan x="214" class="a">; execve</tspan></text>
+    <text y="1322"><tspan class="a">4011a5:</tspan><tspan x="58" class="h">0f 0b</tspan><tspan x="162" class="o">ud2</tspan></text>
+  </g>
 
-    <text x="0" y="182" class="asm lbl">0000000000401280 &lt;gadgets&gt;:</text>
-    <text y="200" class="asm"><tspan x="0" class="addr">401280:</tspan><tspan x="52" class="hex">5f c3</tspan><tspan x="160" class="op">pop</tspan><tspan x="208" class="reg">rdi</tspan><tspan x="248" class="cmt">; ret</tspan></text>
-    <text y="216" class="asm"><tspan x="0" class="addr">401282:</tspan><tspan x="52" class="hex">5e 41 5f c3</tspan><tspan x="160" class="op">pop</tspan><tspan x="208" class="reg">rsi; r15</tspan><tspan x="268" class="cmt">; ret</tspan></text>
-    <text y="232" class="asm"><tspan x="0" class="addr">401286:</tspan><tspan x="52" class="hex">5a c3</tspan><tspan x="160" class="op">pop</tspan><tspan x="208" class="reg">rdx</tspan><tspan x="248" class="cmt">; ret</tspan></text>
-    <text y="248" class="asm"><tspan x="0" class="addr">401288:</tspan><tspan x="52" class="hex">90 90 90 90</tspan><tspan x="160" class="cmt">nop; nop; nop; nop</tspan></text>
-    <text y="264" class="asm"><tspan x="0" class="addr">40128c:</tspan><tspan x="52" class="hex">0f 05 c3</tspan><tspan x="160" class="jmp">syscall</tspan><tspan x="216" class="cmt">; ret</tspan></text>
-    <text y="280" class="asm"><tspan x="0" class="addr">40128f:</tspan><tspan x="52" class="hex">cc</tspan><tspan x="160" class="op">int3</tspan><tspan x="208" class="cmt">; trap</tspan></text>
-    <text y="296" class="asm"><tspan x="0" class="addr">401290:</tspan><tspan x="52" class="hex">48 8b 04 24</tspan><tspan x="160" class="op">mov</tspan><tspan x="208" class="reg">rax, [rsp]</tspan></text>
-    <text y="312" class="asm"><tspan x="0" class="addr">401294:</tspan><tspan x="52" class="hex">ff e0</tspan><tspan x="160" class="jmp">jmp</tspan><tspan x="208" class="reg">rax</tspan></text>
+  <!-- A brighter copy of the decrypt_buf xor loop, with gdb's marker for the current instruction -->
+  <g transform="translate(774)" fill="#d8dee4">
+    <text y="13"><tspan x="-18">=&gt;</tspan><tspan x="0">401023:</tspan><tspan x="58">48 39 f1</tspan><tspan x="162">cmp</tspan><tspan x="214">rcx, rsi</tspan></text>
+    <text y="30"><tspan x="-18">=&gt;</tspan><tspan x="0">401026:</tspan><tspan x="58">73 0d</tspan><tspan x="162">jae</tspan><tspan x="214">401035</tspan></text>
+    <text y="47"><tspan x="-18">=&gt;</tspan><tspan x="0">401028:</tspan><tspan x="58">8a 04 0f</tspan><tspan x="162">mov</tspan><tspan x="214">al, [rdi+rcx]</tspan></text>
+    <text y="64"><tspan x="-18">=&gt;</tspan><tspan x="0">40102b:</tspan><tspan x="58">34 5a</tspan><tspan x="162">xor</tspan><tspan x="214">al, 0x5a</tspan></text>
+    <text y="81"><tspan x="-18">=&gt;</tspan><tspan x="0">40102d:</tspan><tspan x="58">88 04 0f</tspan><tspan x="162">mov</tspan><tspan x="214">[rdi+rcx], al</tspan></text>
+    <text y="98"><tspan x="-18">=&gt;</tspan><tspan x="0">401030:</tspan><tspan x="58">48 ff c1</tspan><tspan x="162">inc</tspan><tspan x="214">rcx</tspan></text>
+    <text y="115"><tspan x="-18">=&gt;</tspan><tspan x="0">401033:</tspan><tspan x="58">eb ee</tspan><tspan x="162">jmp</tspan><tspan x="214">401023</tspan></text>
   </g>
 </svg>

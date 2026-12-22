@@ -1,40 +1,92 @@
-.bg-cyber::before,
-.bg-cyber::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
-
+/* Real disassembly beside the article. The code scrolls with the page while the light stays fixed to the screen. */
 .bg-cyber::before {
-  background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.03), transparent 70%), url('/bg-cyber.svg');
-  background-repeat: no-repeat, repeat;
-  background-position:
-    center top,
-    center top;
-  background-size:
-    auto,
-    700px 416px;
-  opacity: 0.28;
-  mask-image: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.85) 68%, rgba(0, 0, 0, 0.25) 100%);
+  content: '';
+  position: absolute;
+  inset: 5rem 0 0 auto;
+  width: 24rem;
+  max-height: 30rem;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/bg-cyber.svg#left') 2rem 0 / 100% auto no-repeat;
+  opacity: 0.5;
+  mask-image: radial-gradient(100% 100% at 88% 0, #000 12%, rgba(0, 0, 0, 0.45) 38%, transparent 78%);
 }
 
-@media (min-width: 960px) {
-  .bg-cyber::before {
-    opacity: 1;
+@media (min-width: 1280px) {
+  .bg-cyber::before,
+  .bg-cyber::after {
+    --gutter: calc(50vw - 24rem);
+    --w: clamp(20rem, var(--gutter), 27rem);
+    --x: max(0px, (var(--gutter) - var(--w)) / 2);
+    --row: calc(var(--w) * 17 / 374);
   }
 
-  /* Keep left/right disassembly gutters crisp while softening the center reading column. */
+  .bg-cyber::before {
+    inset: 6.5rem 0 0;
+    width: auto;
+    max-height: none;
+    background:
+      url('/bg-cyber.svg#left') var(--x) 0 / var(--w) auto repeat-y,
+      url('/bg-cyber.svg#right') calc(100% - var(--x)) 0 / var(--w) auto repeat-y;
+    opacity: 1;
+    mask-image: none;
+  }
+
+  /* The table of contents sits in the right gutter, so that column goes. */
+  .bg-cyber:has(.toc-desktop)::before {
+    background-size:
+      var(--w) auto,
+      0 0;
+  }
+
+  /* Steps through the xor loop (rows 12 to 18), one row a second. An animated mask costs main-thread time every frame. */
   .bg-cyber::after {
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(13, 17, 23, 0.68) 22%,
-      rgba(13, 17, 23, 0.82) 50%,
-      rgba(13, 17, 23, 0.68) 78%,
-      transparent 100%
-    );
+    content: '';
+    position: absolute;
+    top: calc(6.5rem + 12 * var(--row));
+    left: var(--x);
+    width: var(--w);
+    height: calc(7 * var(--row));
+    z-index: -1;
+    pointer-events: none;
+    background: url('/bg-cyber.svg#step') 0 0 / 100% auto no-repeat;
+    filter: drop-shadow(0 0 2px rgba(240, 246, 252, 0.45));
+    animation: asm-step 7s steps(7, jump-none) infinite;
+  }
+
+  /* One pool of light per gutter. Everything else, including the reading column, fades to the page color. */
+  :root::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        90deg,
+        transparent calc(50% - 30rem),
+        #0d1117 calc(50% - 24rem) calc(50% + 24rem),
+        transparent calc(50% + 30rem)
+      ),
+      radial-gradient(72% 46% at 30% 40%, transparent, rgba(13, 17, 23, 0.72) 62%, rgba(13, 17, 23, 0.92)) left / 50%
+        100% no-repeat,
+      radial-gradient(72% 46% at 70% 58%, transparent, rgba(13, 17, 23, 0.72) 62%, rgba(13, 17, 23, 0.92)) right / 50%
+        100% no-repeat;
+  }
+}
+
+@keyframes asm-step {
+  from {
+    clip-path: inset(0 0 85.714%);
+  }
+  to {
+    clip-path: inset(85.714% 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-cyber::after {
+    clip-path: inset(42.857% 0); /* rests on xor al, 0x5a */
+    animation: none;
   }
 }
