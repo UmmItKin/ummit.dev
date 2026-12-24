@@ -44,23 +44,23 @@ bun run release  # bump version + tag + push via bumpp (release notes are hand-w
 
 Use `bun run build`, not `bun build` — the bare form invokes Bun's own bundler (it errors with "Missing entrypoints") instead of the `build` npm script. The same applies to any script whose name collides with a Bun builtin.
 
-No test suite exists. CI (`.github/workflows/ci.yml`) runs `bun run lint` then `bun run build`, matching the pre-commit hook.
+The only automated test is the post encryption check in `.claude/skills/verify-post-crypto/`, and neither CI nor the pre-commit hook runs it. CI (`.github/workflows/ci.yml`) runs `bun run lint` then `bun run build`, matching the pre-commit hook.
 
-Because nothing tests behaviour, **grep the built output in `dist/` after a change** rather than trusting a green build. A passing build only proves the syntax parsed. Real bugs found this way include a URL missing a path segment, a dropped CSS property, and a literal `\u2014` in the HTML, all of which built and linted cleanly.
+Because no test covers the built pages, **grep the built output in `dist/` after a change** rather than trusting a green build. A passing build only proves the syntax parsed. Real bugs found this way include a URL missing a path segment, a dropped CSS property, and a literal `\u2014` in the HTML, all of which built and linted cleanly. That grep is the quick check. To prove a page is served and looks right, use the `verify-ummit` skill.
 
 Pre-commit hook (simple-git-hooks + lint-staged): runs `bun lint-staged && bun run lint && bun run build`. A lint error or broken build blocks commits. The full-repo `bun run lint` step exists because `lint-staged` alone only checks staged files, so a repo-wide reformat (e.g. a `prettier-plugin-astro` major bump) would otherwise pass locally and only fail in CI. Editing the hook in `package.json` requires re-running `bunx simple-git-hooks` to reinstall `.git/hooks/`.
 
 ## Writing
 
 - **Do not edit existing posts or writeups under `src/content/` unprompted.** Report content problems to the user instead of fixing them.
-- **Humanize all English prose** — whenever you write or edit any user-facing English writing (posts, page copy, UI strings, commit messages, PR text), run it through the `/humanizer:humanizer` skill before you finish. This is not optional and applies to everything, not just CTF writeups. The recurring tells in this repo's old content are staged run-ups (`let's dive in`, `before we dive into`), empty closers (`Happy hacking!`, `unleashing its full potential`), sales words (`vibrant`, `seamless`, `elevate`, `empower`, `streamline`, `captivating`, `trusty companion`), `when it comes to` / `in the world of` filler, and forced `not X but Y` contrasts. Also no rule-of-three, no mechanical bold emphasis, vary sentence length, prefer plain `is/are/has`. Humanize prose only: leave code, frontmatter values, flags, and data untouched. Skip CJK content (Cantonese/Chinese posts and writeups) entirely.
+- **Humanize all English prose** — whenever you write or edit any user-facing English writing (posts, page copy, UI strings, commit messages, PR text), run it through the `/humanizer:humanizer` skill before you finish. The recurring tells in this repo's old content are staged run-ups (`let's dive in`, `before we dive into`), empty closers (`Happy hacking!`, `unleashing its full potential`), sales words (`vibrant`, `seamless`, `elevate`, `empower`, `streamline`, `captivating`, `trusty companion`), `when it comes to` / `in the world of` filler, and forced `not X but Y` contrasts. Also no rule-of-three, no mechanical bold emphasis, vary sentence length, prefer plain `is/are/has`. Humanize prose only: leave code, frontmatter values, flags, and data untouched. Skip CJK content (Cantonese/Chinese posts and writeups) entirely.
 
 ## Key files
 
 | File | Purpose |
 |------|---------|
 | `src/content.config.ts` | Content collection definitions (content layer API) |
-| `src/config/` | All site config, re-exported through `src/config/index.ts`. Import as `@/config`, not from individual files. `site.ts` holds nav/social/sub-nav; `features.ts` holds the homepage section flags |
+| `src/config/` | All site config. `src/config/index.ts` re-exports everything except `views.ts` and `app-config.ts`, so import those two directly. For the rest, both `@/config` and `@/config/<file>` are in use. `site.ts` holds nav/social/sub-nav; `features.ts` holds the homepage section flags |
 | `src/types.ts` | `PostKey` union (must stay in sync with collections) |
 | `src/utils/posts.ts` | `getPosts()`, the one way to fetch posts (filters drafts, sorts) |
 | `src/components/PostLayout.astro` | Renders all collection post pages |
@@ -68,7 +68,7 @@ Pre-commit hook (simple-git-hooks + lint-staged): runs `bun lint-staged && bun r
 | `src/layouts/BaseLayout.astro` | Root layout wrapper |
 | `src/pages/index.astro` | Homepage (bio, badge groups, competitions, CTF contributions, conferences, stacks) |
 | `astro.config.ts` | Astro config (integrations, dev port 4321, `INVALID_ANNOTATION` warnings suppressed) |
-| `uno.config.ts` | UnoCSS shortcuts, presets, **icon safelist** (new icons must be added here) |
+| `uno.config.ts` | UnoCSS shortcuts, presets, **icon safelist** (for icon names from `.ts` config or built at runtime) |
 | `config.yaml` | Root feature toggles (Dead Man's Switch) |
 
 ## Git
