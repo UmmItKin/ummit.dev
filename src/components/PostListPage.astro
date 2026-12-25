@@ -1,4 +1,5 @@
 ---
+import type { Page } from 'astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import ListPosts from '@/components/ListPosts.astro'
 import { siteConfig } from '@/config'
@@ -10,12 +11,13 @@ interface Props {
   description: string
   ogImage: { src: string; alt: string }
   posts: CollectionPosts[]
+  page?: Page<CollectionPosts>
   noun: [string, string]
   verb: string
   color: string
 }
 
-const { title, description, ogImage, posts, noun, verb, color } = Astro.props
+const { title, description, ogImage, posts, page, noun, verb, color } = Astro.props
 
 const levelInfo = getWriterLevel(posts.length)
 const countLine = `${levelInfo.count} ${levelInfo.count === 1 ? noun[0] : noun[1]} ${verb}`
@@ -24,7 +26,7 @@ const earliestYear =
   posts.length > 0 ? Math.min(...posts.map((post) => new Date(post.data.date).getFullYear())) : new Date().getFullYear()
 
 function activeLink(pathname: string) {
-  return Astro.url.pathname.replace(/\/+/g, '/').replace(/\/$/, '') === pathname
+  return `${Astro.url.pathname}/`.replace(/\/+/g, '/').startsWith(`${pathname}/`)
 }
 ---
 
@@ -52,5 +54,26 @@ function activeLink(pathname: string) {
     <p class="text-sm opacity-70 italic">{levelInfo.message}</p>
   </div>
 
-  <ListPosts list={posts} />
+  <ListPosts list={page?.data ?? posts} />
+
+  {page && page.lastPage > 1 && (
+    <nav
+      aria-label="Pagination"
+      class="grid grid-cols-[1fr_auto_1fr] gap-6 items-center pt-6 border-t border-neutral-800"
+    >
+      {page.url.prev && (
+        <a class="nav-link justify-self-end" rel="prev" href={page.url.prev}>
+          ← Previous
+        </a>
+      )}
+      <span class="col-start-2 text-sm opacity-50">
+        {page.currentPage} / {page.lastPage}
+      </span>
+      {page.url.next && (
+        <a class="nav-link justify-self-start" rel="next" href={page.url.next}>
+          Next →
+        </a>
+      )}
+    </nav>
+  )}
 </BaseLayout>

@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths, Page } from 'astro'
+import PostListPage from '@/components/PostListPage.astro'
+import { getPosts } from '@/utils/posts'
+import type { CollectionPosts } from '@/types'
+
+export const getStaticPaths = (async ({ paginate }) =>
+  paginate(await getPosts(), { pageSize: 20 })) satisfies GetStaticPaths
+
+type Props = { page: Page<CollectionPosts> }
+
+const { page } = Astro.props
+const posts = await getPosts()
+---
+
+<PostListPage
+  title={page.currentPage === 1 ? 'Blog' : `Blog - Page ${page.currentPage}`}
+  description="List of all the blog posts."
+  ogImage={{ src: '/og/blog.png', alt: 'Blog' }}
+  posts={posts}
+  page={page}
+  noun={['article', 'articles']}
+  verb="written"
+  color="text-blue-400"
+/>
