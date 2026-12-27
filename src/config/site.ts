@@ -34,6 +34,11 @@ export const siteConfig = {
       href: 'https://www.youtube.com/@UmmItKin',
       icon: 'i-simple-icons-youtube',
     },
+    {
+      text: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/leon-lam-ummitkin-1a2a62357/',
+      icon: 'i-simple-icons-linkedin',
+    },
   ] as SocialLink[],
   header: {
     logo: {
