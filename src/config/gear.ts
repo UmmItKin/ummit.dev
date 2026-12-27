@@ -3,7 +3,7 @@ import type { GearSection } from '@/types'
 export const gear: GearSection[] = [
   {
     title: 'Desktop',
-    subtitle: 'Primary machine for all tasks (When not using laptop). Currently broken and being fixed.',
+    subtitle: 'Primary machine for all tasks (When not using laptop).',
     icon: 'i-ri-computer-line',
     items: [
       { label: 'Motherboard', value: 'Gigabyte B760M GAMING X' },
@@ -53,22 +53,23 @@ export const gear: GearSection[] = [
     ],
   },
   {
-    title: 'Router',
+    title: 'Main Router',
     subtitle: 'My home router for network management.',
     icon: 'i-ri-router-line',
     items: [
-      { label: 'Device', value: 'ASUS router' },
+      { label: 'Device', value: 'ASUS RT-AX58U' },
     ],
   },
   {
-    title: 'Ad Blocker',
-    subtitle: 'Network-wide ad blocker on a Raspberry Pi. Still being built.',
+    title: 'DNS & Ad Blocker',
+    subtitle: 'Raspberry Pi running OpenWrt with AdGuard Home.',
     icon: 'i-ri-shield-line',
     items: [
       { label: 'Device', value: 'Raspberry Pi 4B' },
       { label: 'RAM', value: '8GB LPDDR4-3200 SDRAM' },
       { label: 'Storage', value: 'microSD 128GB' },
-      { label: 'Status', value: 'In progress' },
+      { label: 'OS', value: 'OpenWrt' },
+      { label: 'DNS', value: 'AdGuard Home' },
     ],
   },
   {
