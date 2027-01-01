@@ -47,7 +47,7 @@ Init ==
   /\ runSid = [r \in RunIds |-> 0]
   /\ staleCacheClobbered = FALSE
 
-(* open() in src/components/Search.vue:135-141 *)
+(* open() in src/components/Search.vue *)
 Open ==
   /\ nextInit <= MAX_INITS
   /\ pfRef' = nextInit
@@ -59,7 +59,7 @@ Open ==
        staleCacheClobbered
      >>
 
-(* watch(term) with non-empty value in src/components/Search.vue:105-116 *)
+(* watch(term) with non-empty value in src/components/Search.vue. latestRun = r means seq === searchSeq *)
 TypeTerm(t) ==
   /\ t \in TERMS
   /\ t /= term
@@ -81,7 +81,7 @@ TypeTerm(t) ==
           /\ UNCHANGED <<pfRef, initState, nextInit>>
   /\ UNCHANGED <<found, pfSearchSeq, runSid, staleCacheClobbered>>
 
-(* watch(term) when input is cleared in src/components/Search.vue:105-112 *)
+(* watch(term) when input is cleared in src/components/Search.vue. It also bumps searchSeq, so no run is current *)
 ClearTerm ==
   /\ term /= ""
   /\ term' = ""
@@ -95,7 +95,7 @@ ClearTerm ==
        staleCacheClobbered
      >>
 
-(* startPagefind() resolves in src/components/Search.vue:63-74 *)
+(* startPagefind() resolves in src/components/Search.vue *)
 InitSucceed(i) ==
   /\ i \in InitIds
   /\ initState[i] = "pending"
@@ -107,7 +107,7 @@ InitSucceed(i) ==
        staleCacheClobbered
      >>
 
-(* startPagefind() rejects in src/components/Search.vue:63-74 *)
+(* startPagefind() rejects in src/components/Search.vue *)
 InitFail(i) ==
   /\ i \in InitIds
   /\ initState[i] = "pending"
@@ -124,15 +124,18 @@ FirstAwaiter(r) ==
   ~\E r2 \in RunIds :
     r2 < r /\ runPc[r2] = "awaitInit" /\ runInit[r2] = runInit[r]
 
-(* await pagefind resolves and calls debouncedSearch() in Search.vue:116 *)
+(* await current resolves. Only the current run calls debouncedSearch() *)
 StartDebounce(r) ==
   /\ r \in RunIds
   /\ runPc[r] = "awaitInit"
   /\ initState[runInit[r]] = "ready"
   /\ FirstAwaiter(r)
-  /\ pfSearchSeq' = pfSearchSeq + 1
-  /\ runSid' = [runSid EXCEPT ![r] = pfSearchSeq + 1]
-  /\ runPc' = [runPc EXCEPT ![r] = "debouncing"]
+  /\ IF r /= latestRun
+     THEN /\ runPc' = [runPc EXCEPT ![r] = "done"]
+          /\ UNCHANGED <<pfSearchSeq, runSid>>
+     ELSE /\ pfSearchSeq' = pfSearchSeq + 1
+          /\ runSid' = [runSid EXCEPT ![r] = pfSearchSeq + 1]
+          /\ runPc' = [runPc EXCEPT ![r] = "debouncing"]
   /\ UNCHANGED <<
        term, loading, failed, found,
        pfRef, nextInit, initState,
@@ -140,12 +143,12 @@ StartDebounce(r) ==
        staleCacheClobbered
      >>
 
-(* catch block in src/components/Search.vue:125-133 *)
+(* catch block in src/components/Search.vue. It drops the promise only if it is still its own *)
 CatchRun(r) ==
-  /\ pfRef' = 0
-  /\ staleCacheClobbered' = (staleCacheClobbered \/ (pfRef /= 0 /\ pfRef /= runInit[r]))
+  /\ pfRef' = IF pfRef = runInit[r] THEN 0 ELSE pfRef
+  /\ staleCacheClobbered' = (staleCacheClobbered \/ (pfRef' /= pfRef /\ pfRef /= runInit[r]))
   /\ runPc' = [runPc EXCEPT ![r] = "done"]
-  /\ IF runTerm[r] /= term
+  /\ IF r /= latestRun
      THEN UNCHANGED <<found, failed, loading>>
      ELSE /\ found' = ""
           /\ failed' = TRUE
@@ -175,12 +178,12 @@ DebounceSuperseded(r) ==
        staleCacheClobbered
      >>
 
-(* debouncedSearch returns non-null results and starts Promise.all(result.data()) *)
+(* debouncedSearch returns results. Only the current run goes on to Promise.all(result.data()) *)
 DebounceResolve(r) ==
   /\ r \in RunIds
   /\ runPc[r] = "debouncing"
   /\ runSid[r] = pfSearchSeq
-  /\ runPc' = [runPc EXCEPT ![r] = "fetching"]
+  /\ runPc' = [runPc EXCEPT ![r] = IF r = latestRun THEN "fetching" ELSE "done"]
   /\ UNCHANGED <<
        term, loading, failed, found,
        pfRef, nextInit, initState, pfSearchSeq,
@@ -194,17 +197,18 @@ SearchOrDataFail(r) ==
   /\ (runPc[r] = "fetching" \/ (runPc[r] = "debouncing" /\ runSid[r] = pfSearchSeq))
   /\ CatchRun(r)
 
-(* Promise.all(result.data()) resolves in src/components/Search.vue:118-133 *)
+(* Promise.all(result.data()) resolves in src/components/Search.vue *)
 DataResolve(r) ==
   /\ r \in RunIds
   /\ runPc[r] = "fetching"
   /\ runPc' = [runPc EXCEPT ![r] = "done"]
-  /\ IF runTerm[r] /= term
-     THEN UNCHANGED <<found, loading>>
-     ELSE /\ found' = runTerm[r]
+  /\ IF r /= latestRun
+     THEN UNCHANGED <<found, failed, loading>>
+     ELSE /\ failed' = FALSE
+          /\ found' = runTerm[r]
           /\ loading' = FALSE
   /\ UNCHANGED <<
-       term, failed,
+       term,
        pfRef, nextInit, initState, pfSearchSeq,
        nextRun, latestRun, runTerm, runInit, runSid,
        staleCacheClobbered

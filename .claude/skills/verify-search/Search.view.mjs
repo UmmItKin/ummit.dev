@@ -63,7 +63,7 @@ export function step(action, from, to) {
     return 'Pagefind fails to load'
   if (action === 'StartDebounce') {
     const r = findChangedRun(from, to, 'debouncing')
-    return r ? `search #${r} ("${to.runTerm[r]}") starts debounce` : 'search starts debounce'
+    return r ? `search #${r} ("${to.runTerm[r]}") starts debounce` : 'outdated search stops'
   }
   if (action === 'InitCatch') {
     const r = findChangedRun(from, to, 'done')
@@ -75,7 +75,7 @@ export function step(action, from, to) {
   }
   if (action === 'DebounceResolve') {
     const r = findChangedRun(from, to, 'fetching')
-    return r ? `search #${r} ("${to.runTerm[r]}") gets result list` : 'debounce gets result list'
+    return r ? `search #${r} ("${to.runTerm[r]}") gets result list` : 'outdated search stops'
   }
   if (action === 'SearchOrDataFail') {
     const r = findChangedRun(from, to, 'done')

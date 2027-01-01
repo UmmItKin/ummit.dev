@@ -59,6 +59,7 @@ const status = computed(() => {
 })
 
 let pagefind: Promise<Pagefind> | undefined
+let searchSeq = 0
 
 async function startPagefind(): Promise<Pagefind> {
   // Written to dist/ after the Vite build, so the bundler must not resolve it.
@@ -108,18 +109,25 @@ function toRows({ url, meta, sub_results }: PageData): Row[] {
 }
 
 watch(term, async (value) => {
+  const seq = ++searchSeq
   failed.value = false
   loading.value = value !== ''
   if (!value) {
     found.value = undefined
     return
   }
+  const current = (pagefind ??= startPagefind())
   try {
-    pagefind ??= startPagefind()
-    const search = await (await pagefind).debouncedSearch(value, {}, 100)
-    const pages = await Promise.all((search?.results ?? []).slice(0, MAX_PAGES).map(result => result.data()))
-    if (!search || value !== term.value)
+    const pf = await current
+    if (seq !== searchSeq)
       return
+    const search = await pf.debouncedSearch(value, {}, 100)
+    if (!search || seq !== searchSeq)
+      return
+    const pages = await Promise.all(search.results.slice(0, MAX_PAGES).map(result => result.data()))
+    if (seq !== searchSeq)
+      return
+    failed.value = false
     found.value = {
       term: value,
       rows: pages.filter(page => isMatch(page, value)).flatMap(toRows),
@@ -128,8 +136,9 @@ watch(term, async (value) => {
     list.value?.scrollTo(0, 0)
   }
   catch {
-    pagefind = undefined
-    if (value !== term.value)
+    if (pagefind === current)
+      pagefind = undefined
+    if (seq !== searchSeq)
       return
     found.value = undefined
     failed.value = true

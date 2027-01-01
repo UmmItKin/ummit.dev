@@ -30,20 +30,18 @@ Read every check result with the pstack `/statechart` skill against these three 
 
 Run `/statechart` into a scratch output directory outside the repo so generated charts stay out of git. When an invariant breaks, `/statechart` reports the shortest step-by-step counterexample in plain words. When all invariants pass, `/statechart` reports every holding rule and draws a state chart when within its state budget.
 
-## Current baseline findings (at sync commit `38ec45da`)
+## Current result
 
-Four invariants fail on `src/components/Search.vue` as written at `38ec45da`. Each counterexample was replayed against real Vue 3 reactive refs executing the exact control flow of `Search.vue`, and all four reproduce.
+All six invariants and `NoDeadlock` hold.
 
-1. **`NoStaleCacheReset` (4 steps).** Visitor types `"a"` (starts `init1`), opens search again (`open()` overwrites `pagefind` with `init2`), `init1` rejects, and `catch` sets `pagefind = undefined` before checking whether `pagefind` still points to `init1`.
-2. **`NoPrematureLoadingStop` (6 steps).** Visitor types `"a"` (`init1`), opens search (`init2`), clears the box, and types `"a"` again (`search #2` awaits `init2`). When `init1` rejects, `search #1` sees `value === term.value` (`"a" === "a"`) and sets `loading = false` and `failed = true` while `search #2` is still pending on `init2`.
-3. **`NoContradictoryError` (9 steps).** Visitor types `"a"` (`search #1` gets a result list and awaits `result.data()`), clears the box, and types `"a"` again (`search #2`). When `search #2` fails (`failed = true`, `found = undefined`) and `search #1` resolves afterward, `search #1` sees `value === term.value` (`"a" === "a"`), sets `found` to results, and never resets `failed = false`. The template renders `"Search failed"` above the result list.
-4. **`NoStuckLoading` (9 steps).** Visitor types `"a"` (`search #1` awaits `init1`), reopens search (`open()` creates `init2`), and types `"b"` (`search #2` awaits `init2`). `init2` resolves first so `search #2` starts `debouncedSearch("b")` (`searchID = 1`). `init1` resolves second so `search #1` calls `debouncedSearch("a")` on the shared Pagefind module (`searchID = 2`), superseding `search #2`. `search #2` gets `null` and returns early without clearing `loading`. `search #1` sees `"a" !== "b"` and also returns early without clearing `loading`. Both watchers exit with `loading === true` forever.
+An earlier version of `Search.vue` broke four of them (`NoStaleCacheReset`, `NoPrematureLoadingStop`, `NoContradictoryError`, `NoStuckLoading`) because it compared query text to decide whether a search was still current. Typing `"a"`, clearing the box and typing `"a"` again made an old search look current. Two checks prevent this, so keep both:
 
-`ClearedHidesResults`, `ResultsMatchSettledTerm`, and `NoDeadlock` hold at `38ec45da`.
+- `seq !== searchSeq` after every `await` and in `catch`. Each change to the query, including clearing it, takes a new number.
+- `pagefind === current` in `catch`, so a failed search only drops the promise it was waiting on.
 
 ## Scope
 
-Checked exhaustively (2,493 distinct states, under 1 second):
+Checked exhaustively (2,433 distinct states, under 1 second):
 
 - All interleavings of up to `MAX_INITS = 2` `startPagefind()` calls and `MAX_RUNS = 2` non-empty `watch(term)` runs over two distinct non-empty queries (`"a"`, `"b"`) plus clearing to `""`.
 - JavaScript microtask FIFO ordering for multiple watchers awaiting the same `pagefind` promise (`FirstAwaiter`).
@@ -60,36 +58,34 @@ Not covered:
 When `/statechart` reports a failing invariant after a change to `src/components/Search.vue`:
 
 1. **Replay the path against `Search.vue`.** Walk each numbered step in `report.md` against `src/components/Search.vue`. If the same sequence of events happens in the code, the failure is a real bug. Fix `Search.vue`, never weaken the invariant.
-2. **Check for a modeling error.** If a step in the counterexample is impossible in Vue 3 or Pagefind (for example, after you change `Search.vue` to pass a monotonic request token or guard `pagefind === current`), update the matching action in `Search.tla` so the model matches the new code, then rerun `/statechart`.
+2. **Check for a modeling error.** If a step in the counterexample is impossible in Vue 3 or Pagefind (for example, after you change when a search counts as current), update the matching action in `Search.tla` so the model matches the new code, then rerun `/statechart`.
 3. **Never delete or loosen an invariant to get a pass.** If a UI requirement genuinely changed, tell the user and let them decide.
 
 ## Confirm the check can still fail
 
-After updating `Search.tla` (for example, once `Search.vue` fixes the four baseline findings), test one scratch break in both `src/components/Search.vue` and `Search.tla`, confirm `/statechart` reports the expected violation, and then revert both scratch edits.
+After updating `Search.tla`, test one scratch break in both `src/components/Search.vue` and `Search.tla`, confirm `/statechart` reports the expected violation, and then revert both scratch edits.
 
 | Scratch change in `Search.vue` and `Search.tla` | Expected violation |
 | --- | --- |
 | Remove `found.value = undefined` in `if (!value)` (`found' = found` in `ClearTerm`) | `ClearedHidesResults` |
-| Remove `value !== term.value` in `watch` success path (drop `IF runTerm[r] /= term` in `DataResolve`) | `ResultsMatchSettledTerm` |
-| Set `pagefind = undefined` unconditionally in `catch` | `NoStaleCacheReset` |
-| Omit `failed.value = false` on success when two same-term runs overlap | `NoContradictoryError` |
+| Remove `seq !== searchSeq` after `Promise.all` (drop `IF r /= latestRun` in `DataResolve`) | `ClearedHidesResults` |
+| Set `pagefind = undefined` unconditionally in `catch` (`pfRef' = 0` in `CatchRun`) | `NoStaleCacheReset` |
+| Compare `value !== term.value` instead of `seq !== searchSeq` in `catch` (`runTerm[r] /= term` in `CatchRun`) | `NoPrematureLoadingStop` |
 
 ## Coverage record
 
 | Covered code | Modeled by |
 | --- | --- |
-| `src/components/Search.vue`: `term`, `found`, `loading`, `failed`, `pagefind` | `term`, `found`, `loading`, `failed`, `pfRef` |
+| `src/components/Search.vue`: `term`, `found`, `loading`, `failed`, `pagefind`, `searchSeq` | `term`, `found`, `loading`, `failed`, `pfRef`, `latestRun` |
 | `src/components/Search.vue`: `open()` | `Open` |
 | `src/components/Search.vue`: `startPagefind()` resolution and rejection | `InitSucceed`, `InitFail` |
 | `src/components/Search.vue`: `watch(term, ...)` non-empty and empty branches | `TypeTerm`, `ClearTerm`, `StartDebounce`, `DebounceSuperseded`, `DebounceResolve`, `DataResolve`, `InitCatch`, `SearchOrDataFail` |
 | `dist/pagefind/pagefind.js`: `PagefindWrapper.debouncedSearch()` `searchID` superseding | `pfSearchSeq`, `runSid`, `DebounceSuperseded` |
 
-Sync commit: `38ec45da`. The model was confirmed to describe `src/components/Search.vue` at this commit.
-
-Check whether `Search.vue` changed after the sync commit:
+The model matches `src/components/Search.vue` as of the last commit that changed `Search.tla`. Check whether `Search.vue` changed after it:
 
 ```bash
-git log --oneline 38ec45da..HEAD -- src/components/Search.vue
+git log --oneline "$(git log -1 --format=%h -- .claude/skills/verify-search/Search.tla)"..HEAD -- src/components/Search.vue
 ```
 
-If that prints commits, inspect each change, update `Search.tla` if the async control flow changed, rerun `/statechart`, and only then move the sync commit forward. Do not advance the sync commit without confirming that `Search.tla` still matches `src/components/Search.vue`.
+If that prints commits, inspect each change, update `Search.tla` if the async control flow changed, and rerun `/statechart`.
