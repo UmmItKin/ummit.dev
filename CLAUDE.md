@@ -24,7 +24,7 @@ This file holds what every session needs. Topic conventions live in `.claude/rul
 | `styles.md` | `uno.config.ts`, `.astro`/`.vue`/`.css` | Icon safelist, missing utilities, fonts, responsive pattern, CSS traps |
 | `counters.md` | view/like utils and components, `docs/firestore.rules` | Firestore REST counters |
 | `password-posts.md` | `PasswordPost.astro`, crypto utils, `rss.xml.ts` | Build-time post encryption |
-| `components.md` | `SkillRadar`, `DeadManSwitch`, `Search`, `ConferenceHeatmap`, `Footer` | Per-component notes |
+| `components.md` | `SkillRadar`, `StaleNotice`, `Search`, `ConferenceHeatmap`, `Footer` | Per-component notes |
 
 A scoped rule only loads once a matching file is touched. **Before creating a new file, read the matching rule file yourself**: `content.md` before drafting a post or writeup, `routing.md` before adding a collection or page. Put a new convention in the matching rule file, not here.
 
@@ -69,7 +69,7 @@ Pre-commit hook (simple-git-hooks + lint-staged): runs `bun lint-staged && bun r
 | `src/pages/index.astro` | Homepage (bio, badge groups, competitions, CTF contributions, conferences, stacks) |
 | `astro.config.ts` | Astro config (integrations, dev port 4321, `INVALID_ANNOTATION` warnings suppressed) |
 | `uno.config.ts` | UnoCSS shortcuts, presets, **icon safelist** (for icon names from `.ts` config or built at runtime) |
-| `config.yaml` | Root feature toggles (Dead Man's Switch) |
+| `config.yaml` | Root feature toggles (stale site notice) |
 
 ## Git
 

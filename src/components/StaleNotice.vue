@@ -6,16 +6,22 @@ const props = withDefaults(defineProps<{
   buildTime: number
   preview?: boolean
   days?: number
+  title: string
+  message: string
+  button: string
 }>(), {
   preview: false,
   days: 30,
 })
 
+// A blank line in the message starts a new paragraph.
+const paragraphs = props.message.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+
 const isVisible = ref(false)
 const isLocked = useScrollLock(typeof document !== 'undefined'
   ? document.body
   : null)
-const dismissedAt = useStorage('dead-man-dismissed', 0)
+const dismissedAt = useStorage('stale-notice-dismissed', 0)
 
 onMounted(() => {
   if (props.preview) {
@@ -63,12 +69,14 @@ function dismiss() {
           <div class="flex items-center gap-3 mb-5 text-red-500">
             <div class="i-ri-error-warning-line text-3xl" />
             <h2 class="text-xl font-bold tracking-wide m-0">
-              Hidden Flag - Automated Notice
+              {{ title }}
             </h2>
           </div>
 
-          <div class="dead-man-message space-y-4 text-gray-300 text-sm leading-relaxed mb-6">
-            <slot />
+          <div class="space-y-4 text-gray-300 text-sm leading-relaxed mb-6">
+            <p v-for="p in paragraphs" :key="p" class="m-0">
+              {{ p }}
+            </p>
 
             <div class="mt-4 pt-4 border-t border-gray-800/80 text-xs text-gray-500 font-italic">
               Last Update: {{ new Date(buildTime).toLocaleDateString() }}
@@ -80,7 +88,7 @@ function dismiss() {
               class="px-5 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors text-sm font-medium cursor-pointer"
               @click="dismiss"
             >
-              See you :(
+              {{ button }}
             </button>
           </div>
         </div>
@@ -98,19 +106,5 @@ function dismiss() {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
-}
-
-/* Slotted markdown: space-y-4 does not reach slot-projected children, so put
-   the paragraph gap on the paragraphs directly. */
-.dead-man-message :deep(p) {
-  margin: 1rem 0 0;
-}
-.dead-man-message :deep(p:first-child) {
-  margin-top: 0;
-}
-
-.dead-man-message :deep(strong) {
-  color: #fff;
-  font-weight: 700;
 }
 </style>

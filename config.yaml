@@ -1,9 +1,21 @@
 # Site configuration. Edit this file to toggle features; no code changes needed.
 # In `bun dev` changes hot-reload. A production build must be rebuilt to apply.
 
-# Dead Man's Switch — a farewell notice that appears when the site has not been
-# rebuilt for `days` days.
-deadManSwitch:
+# Stale site notice — a popup shown when the site has not been rebuilt for
+# `days` days. The title, message and button text are all set here.
+staleNotice:
   enabled: true # turn the whole feature on or off
   preview: false # force the notice to show now, ignoring the day threshold
   days: 50 # show once the site has not been rebuilt for this many days
+  title: Hidden Flag - Automated Notice # heading of the popup
+  message: | # plain text, a blank line starts a new paragraph
+    This is an automatically triggered Dead Man's Switch notice.
+
+    This site has not been rebuilt for more than 30 days, and that means:
+
+    UmmItKin has passed away, encountered an accident, or is facing a major event that prevents internet access. (I don't think so)
+
+    I'm probably no longer in this life. Or let's say, you can't find me anymore. XD
+
+    Yes, this may be my last message. To all my friends, it was nice to meet you, but I'm done with this life. My life is very challenging, emotionally challenging as well. This decision has actually been brewing for several years. Unfortunately, you've reached this page ...
+  button: 'See you :(' # label of the close button

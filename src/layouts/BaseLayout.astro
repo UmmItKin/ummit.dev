@@ -4,9 +4,8 @@ import BaseHead from '@/components/BaseHead.astro'
 import Header from '@/components/Header.vue'
 import Footer from '@/components/Footer.astro'
 import ScrollToTop from '@/components/ScrollToTop.vue'
-import DeadManSwitch from '@/components/DeadManSwitch.vue'
-import { Content as DeadManMessage } from '@/components/dead-man-message.md'
-import { deadManSwitch } from '@/config/app-config'
+import StaleNotice from '@/components/StaleNotice.vue'
+import { staleNotice } from '@/config/app-config'
 
 const { title, description, image, pageType } = Astro.props
 
@@ -30,15 +29,16 @@ const buildTime = Date.now()
     <main id="main-content" class="grow max-w-3xl mx-auto pt-10 pb-16 px-6 relative" transition:animate="none">
       <slot />
       <ScrollToTop client:idle />
-      {deadManSwitch.enabled && (
-        <DeadManSwitch
+      {staleNotice.enabled && (
+        <StaleNotice
           client:only="vue"
           buildTime={buildTime}
-          preview={deadManSwitch.preview}
-          days={deadManSwitch.days}
-        >
-          <DeadManMessage />
-        </DeadManSwitch>
+          preview={staleNotice.preview}
+          days={staleNotice.days}
+          title={staleNotice.title}
+          message={staleNotice.message}
+          button={staleNotice.button}
+        />
       )}
       <Footer transition:persist />
     </main>

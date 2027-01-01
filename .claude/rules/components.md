@@ -1,8 +1,7 @@
 ---
 paths:
-  - "src/components/{SkillRadar,DeadManSwitch,Search}.vue"
+  - "src/components/{SkillRadar,StaleNotice,Search}.vue"
   - "src/components/{ConferenceHeatmap,Footer}.astro"
-  - "src/components/dead-man-message.md"
   - "src/config/app-config.ts"
   - "src/utils/build-status.ts"
   - "src/layouts/BaseLayout.astro"
@@ -12,7 +11,7 @@ paths:
 # Component notes
 
 - `SkillRadar.vue` — do not modify; user maintains it manually.
-- `DeadManSwitch.vue` — toggled from the root `config.yaml` (`deadManSwitch.enabled`/`preview`/`days`), loaded via `src/config/app-config.ts` (a `?raw` import so dev HMR tracks it) and read in `BaseLayout.astro`. Message is authored in `src/components/dead-man-message.md` and slotted in; `:deep()` styles reach the slotted markdown. Currently enabled with a 50-day threshold.
+- `StaleNotice.vue` — the popup shown when the site has not been rebuilt for `days` days. Everything, including `title`, `message` and `button`, is set under `staleNotice` in the root `config.yaml` and loaded via `src/config/app-config.ts` (a `?raw` import so dev HMR tracks it). The message is plain text, a blank line starts a new paragraph. This component, `app-config.ts` and `BaseLayout.astro` are kept identical to the UmmItTheme repo, so put site-specific text in `config.yaml` only.
 - `Search.vue` is the `Ctrl+K` dialog, rendered inside `Header.vue`. It loads `/pagefind/pagefind.js` when first opened. `bun run build` writes that file into `dist/`. `bun dev` reads the same copy, so it needs one build first and shows posts as they were then.
   - Only `article[data-pagefind-body]` in `PostLayout.astro` is indexed. Put `data-pagefind-ignore` on any new element there that repeats on every post, or its words match every post, as "agent" did through `AiCopy`.
   - `--force-language zh` in the build script is deliberate. Every page says `lang="en"`, and the English index misses most Chinese words. The cost is that "installing" no longer matches "install".
