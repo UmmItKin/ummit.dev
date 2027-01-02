@@ -20,8 +20,6 @@ lang: zh-TW
 
 ![Sunshine 與 Moonlight 基本分工](./images/01-sunshine-moonlight-overview.png)
 
----
-
 ## 為什麼最後選 Sunshine + Moonlight？
 
 | 方案 | 結論 | 原因 |
@@ -42,8 +40,6 @@ lang: zh-TW
 | 手機（iOS / Android） | 只做控制 | 官方 Moonlight App |
 
 > 如果 PC1 預計重裝系統，重裝前只要備份 `~/.ssh/`。Moonlight / Sunshine 重裝後重新配一次 PIN 只需幾十秒，不用特地搬舊憑證；記得在被控機後台 Unpair 舊紀錄就好。
-
----
 
 ## 步驟一：在 Arch Linux 安裝並啟動 Sunshine
 
@@ -82,8 +78,6 @@ systemctl --user status app-dev.lizardbyte.app.Sunshine
 ```
 
 > 不要用 `sudo` 執行 `systemctl --user`。另外，實測新版官方套件啟動後可直接連線使用，不需要像舊教學那樣一開始就手動寫 `60-sunshine.rules` 或跑 `setcap`；真的遇到輸入沒反應或擷取失敗，再看文末排錯就好。
-
----
 
 ## 步驟二：初始化後台與開啟強制加密
 
@@ -128,8 +122,6 @@ sudo ufw allow from <信任IP> to any port 47984,47989,48010 proto tcp
 sudo ufw allow from <信任IP> to any port 47998:48000 proto udp
 ```
 
----
-
 ## 步驟三：手機與 PC 配對連線
 
 ### 找不到主機時：直接手動加 IP
@@ -152,8 +144,6 @@ ip -br a
 - 在 Router 幫所有被控機、PC1 與手機設定 DHCP 固定內網 IP。
 - 手機日後若遺失或換機，記得到每台被控機的 Sunshine 後台把舊裝置 **Unpair**。
 
----
-
 ## 常用操作與熱鍵
 
 - 手機 Moonlight：建議到設定把操控改成 **Trackpad（觸控板模式）**；三隻手指同時點一下螢幕可叫出或隱藏虛擬鍵盤。
@@ -163,8 +153,6 @@ ip -br a
   - `Ctrl + Alt + Shift + N`：顯示／隱藏遠端游標
   - `Ctrl + Alt + Shift + F1~F12`：切換多螢幕
   - `Ctrl + Alt + Shift + Q`：斷線（不關閉被控端桌面）
-
----
 
 ## 出問題才需要補做（排錯速查）
 
