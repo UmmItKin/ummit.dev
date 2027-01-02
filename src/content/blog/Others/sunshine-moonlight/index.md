@@ -1,53 +1,53 @@
 ---
-title: "純內網、零 VNC、強制加密：用 Sunshine + Moonlight 取代 NetBird / RustDesk 遠端控 Arch Linux 與手機"
-description: "從評估 NetBird、Tailscale、RustDesk 到改用 Sunshine + Moonlight 的完整紀錄，包含 Arch Linux 最新官方 repo 安裝、強制內網加密設定（避開 WAN Encryption 陷阱）與手機配對教學。"
+title: "LAN-Only Encrypted Remote Control with Sunshine and Moonlight on Arch Linux"
+description: "Replacing NetBird, Tailscale, and RustDesk with Sunshine and Moonlight for encrypted LAN-only remote control on Arch Linux and phones, including the official pacman repo setup, encryption settings, and pairing."
 date: 2027-01-02
 draft: false
 tag: "Arch Linux, Sunshine, Moonlight, Remote Desktop, Self-Hosted, LAN, Security"
-lang: zh-TW
+lang: en-US
 ---
 
-原本想找一個 Tailscale / NetBird / RustDesk 的替代方案來做遠端控制，需求很單純：安全、有端對端加密（E2EE）。
+I started looking for an alternative to Tailscale, NetBird, and RustDesk with one basic requirement: secure remote control with end-to-end encryption (E2EE).
 
-把需求收斂後，實際要做的只有這幾件事：
+After narrowing it down, the real requirements were short:
 
-- 純內網（Internal to Internal），不經外網
-- 不要 VNC
-- 強制加密
-- 看畫面與控制滑鼠鍵盤（多台 Arch Linux 與手機控制）
+- LAN only (internal to internal), no external traffic
+- No VNC
+- Forced encryption
+- Screen viewing with keyboard and mouse control across multiple Arch Linux machines and a phone
 
-在這個前提下，架構可以簡單很多。這篇記錄為什麼放棄 VPN 控制面與 RustDesk，以及在 Arch Linux 上用 Sunshine + Moonlight 實測的步驟，還有兩個容易踩到的加密設定陷阱。
+With those constraints, the setup stays much simpler. These notes explain why I skipped VPN control planes and RustDesk, walk through the Arch Linux setup for Sunshine and Moonlight, and flag two encryption settings that are easy to misread.
 
-![Sunshine 與 Moonlight 基本分工](./images/01-sunshine-moonlight-overview.png)
+![Overview of Sunshine host and Moonlight client roles](./images/01-sunshine-moonlight-overview.png)
 
-## 為什麼最後選 Sunshine + Moonlight？
+## Why Sunshine and Moonlight?
 
-| 方案 | 結論 | 原因 |
+| Option | Verdict | Reason |
 | --- | --- | --- |
-| NetBird / Tailscale / Headscale | 不需要 | 底層都是 WireGuard，純內網互控還要多維護控制面或外部中繼，過度設計 |
-| RustDesk（Direct IP） | 不符合 | Direct IP 模式預設不加密（明文）；純內網要 E2EE 得另外自架 `hbbs`/`hbbr`（加 `-k _`） |
-| VNC over SSH | 跳過 | 雖然有 SSH 隧道加密，但目標是不開任何 VNC 協定 |
-| Sunshine + Moonlight | **採用** | 零中央伺服器、原生憑證配對與 AES-GCM 串流加密、低延遲，支援 Arch 與手機 |
+| NetBird / Tailscale / Headscale | Not needed | All built on WireGuard. Maintaining a control plane or external relay for LAN-only access adds unnecessary overhead. |
+| RustDesk (Direct IP) | Rejected | Direct IP mode sends traffic unencrypted by default. Encrypted LAN-only use requires self-hosting `hbbs`/`hbbr` with `-k _`. |
+| VNC over SSH | Skipped | SSH tunneling encrypts the traffic, but the goal is to avoid running VNC at all. |
+| Sunshine + Moonlight | **Chosen** | No central server, certificate-based pairing with AES-GCM stream encryption, low latency, and support for Arch Linux and phones. |
 
-### 角色分工
+### Role Split
 
-不需要每台機器都裝整套，按用途分開最乾淨：
+You do not need both packages on every machine. Split them by role:
 
-| 裝置 | 角色 | 需要安裝 |
+| Device | Role | Packages |
 | --- | --- | --- |
-| 主力 Arch（PC1） | 控制 + 被控 | `sunshine` + `moonlight-qt` |
-| 其他 Arch 機 | 只做被控 | `sunshine` |
-| 手機（iOS / Android） | 只做控制 | 官方 Moonlight App |
+| Main Arch PC (PC1) | Client + Host | `sunshine` + `moonlight-qt` |
+| Other Arch machines | Host only | `sunshine` |
+| Phone (iOS / Android) | Client only | Official Moonlight app |
 
-> 如果 PC1 預計重裝系統，重裝前只要備份 `~/.ssh/`。Moonlight / Sunshine 重裝後重新配一次 PIN 只需幾十秒，不用特地搬舊憑證；記得在被控機後台 Unpair 舊紀錄就好。
+> If you plan to reinstall PC1, you only need to back up `~/.ssh/`. Re-pairing Moonlight and Sunshine with a new PIN takes under a minute, so there is no need to migrate old certificates. Remember to unpair the old device entry in each host's web UI.
 
-## 步驟一：在 Arch Linux 安裝並啟動 Sunshine
+## Step 1: Install and Start Sunshine on Arch Linux
 
-對照 LizardByte 最新官方文件，Arch Linux 優先使用官方 `pacman-repo`，預編譯包已內建 CUDA 支援（NVIDIA 用戶不必另裝 CUDA Toolkit）。
+Per LizardByte's official documentation, Arch Linux should use the official `pacman-repo`. The prebuilt package already includes CUDA support, so NVIDIA users do not need to install the CUDA Toolkit separately.
 
-### 1. 加入 `[lizardbyte]` repo
+### 1. Add the `[lizardbyte]` repo
 
-先到 [LizardByte/pacman-repo](https://github.com/LizardByte/pacman-repo) 核對來源，再用 `sudo nano /etc/pacman.conf` 在檔案最底加入：
+Verify the source at [LizardByte/pacman-repo](https://github.com/LizardByte/pacman-repo), then open `/etc/pacman.conf` with `sudo nano /etc/pacman.conf` and append:
 
 ```ini
 [lizardbyte]
@@ -55,113 +55,113 @@ SigLevel = Optional
 Server = https://github.com/LizardByte/pacman-repo/releases/latest/download
 ```
 
-> 安全提醒：`SigLevel = Optional` 代表該 repo 套件未經 Arch 官方金鑰簽署。如果你的安全策略不接受未簽署第三方 repo，可改由 AUR 審閱 `PKGBUILD` 自行編譯（NVIDIA 用戶自編前須先裝 `cuda`）。
+> Security note: `SigLevel = Optional` means packages from this repo are not signed by official Arch keys. If your policy forbids unsigned third-party repos, review the `PKGBUILD` on the AUR and build it yourself (NVIDIA users must install `cuda` first).
 
-### 2. 安裝 Sunshine（被控端）與 Moonlight（控制端）
+### 2. Install Sunshine (host) and Moonlight (client)
 
 ```bash
-# 被控端（所有要被遠端控制的 Arch 機）
+# Host (every Arch machine you want to control)
 sudo pacman -Syu
 sudo pacman -S lizardbyte/sunshine
 
-# 控制端（只有需要主動控制別台機器的 Arch 才裝）
+# Client (only Arch machines used to control others)
 sudo pacman -S moonlight-qt
 ```
 
-### 3. 啟動 systemd user service
+### 3. Start the systemd user service
 
-最新版的 systemd 服務名稱已從 `sunshine.service` 改為 `app-dev.lizardbyte.app.Sunshine`（官方文件說明是為了提升 XDG Desktop Portal 相容性）：
+Recent versions renamed the service from `sunshine.service` to `app-dev.lizardbyte.app.Sunshine` for better XDG Desktop Portal compatibility:
 
 ```bash
 systemctl --user --now enable app-dev.lizardbyte.app.Sunshine
 systemctl --user status app-dev.lizardbyte.app.Sunshine
 ```
 
-> 不要用 `sudo` 執行 `systemctl --user`。另外，實測新版官方套件啟動後可直接連線使用，不需要像舊教學那樣一開始就手動寫 `60-sunshine.rules` 或跑 `setcap`；真的遇到輸入沒反應或擷取失敗，再看文末排錯就好。
+> Do not run `systemctl --user` with `sudo`. In testing, the current official package works right after startup without manually adding `60-sunshine.rules` or running `setcap` like older guides suggest. Only troubleshoot those if input or capture fails (see the end of this post).
 
-## 步驟二：初始化後台與開啟強制加密
+## Step 2: Set Up the Web UI and Enforce Encryption
 
-啟動成功後，打開 `https://localhost:47990`（如果從另一台機器設定，先開 SSH 隧道：`ssh -L 47990:127.0.0.1:47990 <user>@<host-ip>`）。
+Open `https://localhost:47990`. If you are configuring the host from another machine, forward the port over SSH first: `ssh -L 47990:127.0.0.1:47990 <user>@<host-ip>`.
 
-首次進入會看到歡迎頁面，建立管理員帳號與強密碼後登入：
+On first launch, create an admin username and a strong password, then log in:
 
-![Sunshine 首次啟動初始化畫面](./images/02-sunshine-welcome.jpg)
+![Sunshine first-run welcome screen](./images/02-sunshine-welcome.jpg)
 
-登入後到 **Configuration → Network**，有兩個設定要注意：
+Go to **Configuration → Network** and check two settings.
 
-### 1. 開啟強制內網加密：`LAN Encryption Mode`
+### 1. Enable LAN encryption (`LAN Encryption Mode`)
 
-預設是 `Disabled (default)`（完全不加密）。新版 UI 把舊稱的 `Mandatory` 改名為 `Required for all clients`，改選這一項：
+The default is `Disabled (default)`, which sends LAN streams unencrypted. Current builds renamed the old `Mandatory` option to `Required for all clients`. Select that option:
 
-![LAN Encryption Mode 下拉選單，應選擇 Required for all clients](./images/03-lan-encryption-mode.png)
+![LAN Encryption Mode dropdown; select Required for all clients](./images/03-lan-encryption-mode.png)
 
-### 2. 別被 `WAN Encryption Mode` 的 `Disabled` 騙了
+### 2. Do not set `WAN Encryption Mode` to `Disabled`
 
-很多人只用內網，會直覺把 `WAN Encryption Mode` 調成 `Disabled`，以為這樣是「關閉外網」。其實不是。
+If you only use a LAN, it is tempting to set `WAN Encryption Mode` to `Disabled` thinking it turns off external access. It does not.
 
-`Disabled` 的意思是「有人從外網連入時不使用加密」，不是關閉外網連線。這項也應該維持 `Required for all clients`：
+`Disabled` means external connections are allowed without encryption. Keep this option set to `Required for all clients` as well:
 
-![WAN Encryption Mode 下拉選單，保持 Required for all clients](./images/04-wan-encryption-mode.png)
+![WAN Encryption Mode dropdown; keep Required for all clients](./images/04-wan-encryption-mode.png)
 
-改完拉到最底按 **Save** → **Apply**，設定才會生效。
+Scroll to the bottom and click **Save**, then **Apply**.
 
-### 真正做到「只限區網（Disable WAN）」的方法
+### How to Actually Restrict Access to the LAN
 
-要讓外網連不進來，檢查這 4 件事：
+Check these four items to block external connections:
 
-1. Configuration → Network → `UPnP`：確認為 Disabled（預設已關，不會自動向路由器要求開埠）。
-2. `Address Family`：維持 `ipv4`（避免機器有公網 IPv6 時被外部直接連入，除非防火牆已擋掉 IPv6）。
-3. `Origin Web UI Allowed`：維持 `pc`（管理後台連區網其他裝置都不開放）。
-4. Router 不做任何 Port Forwarding（不轉發 `47984–48010`）。
+1. Configuration → Network → `UPnP`: Confirm it is Disabled (off by default, so Sunshine will not ask your router to open ports).
+2. `Address Family`: Keep `ipv4` so a public IPv6 address cannot accept direct external connections unless your firewall already blocks IPv6.
+3. `Origin Web UI Allowed`: Keep `pc` so the web UI stays closed even to other LAN devices.
+4. Router: Do not add any port forwarding rules for `47984-48010`.
 
-如果有啟用主機防火牆（或同區網有不信任設備），只放行自己控制端的固定內網 IP（不要開放 `47990`）：
+If you run a host firewall or share your LAN with untrusted devices, allow only the static LAN IPs of your clients. Never open port `47990`:
 
 ```bash
-# 以 ufw 為例，PC1 與手機 IP 各執行一次
-sudo ufw allow from <信任IP> to any port 47984,47989,48010 proto tcp
-sudo ufw allow from <信任IP> to any port 47998:48000 proto udp
+# Example using ufw; run once for PC1 and once for your phone's IP
+sudo ufw allow from <trusted-ip> to any port 47984,47989,48010 proto tcp
+sudo ufw allow from <trusted-ip> to any port 47998:48000 proto udp
 ```
 
-## 步驟三：手機與 PC 配對連線
+## Step 3: Pair Your Phone and PC
 
-### 找不到主機時：直接手動加 IP
+### Add the Host by IP
 
-Moonlight 自動搜尋依賴區網廣播，常會搜不到。先在被控機查內網 IP（挑 `192.168.x.x` 或 `10.x.x.x`，別拿 `docker` 或 VPN 介面的 IP）：
+Moonlight auto-discovery relies on LAN broadcasts and often misses hosts. Check the host's LAN IP first (use a `192.168.x.x` or `10.x.x.x` address, not a `docker` or VPN interface):
 
 ```bash
 ip -br a
 ```
 
-1. 打開 **Moonlight**（確保手機與被控機連到同一個家裡的 Wi-Fi；如果任何一邊有開 VPN，先關掉或確認允許區網直連）。
-2. 點右上角 `+` 手動輸入被控機內網 IP。
-3. 點擊出現的主機圖示，記下 4 位數 PIN。
-4. 回到被控機 Sunshine 後台 → 上方 **PIN** 分頁 → 輸入 PIN 與裝置名稱 → **Send**。
-5. 回到 Moonlight 點 **Desktop** 就能看到畫面與操作滑鼠鍵盤。
+1. Open **Moonlight** (make sure the phone and host are on the same home Wi-Fi; turn off any VPN or allow LAN access).
+2. Tap `+` in the top-right corner and enter the host's LAN IP.
+3. Tap the host icon and note the 4-digit PIN.
+4. In the host's Sunshine web UI, open the **PIN** tab, enter the PIN and a device name, and click **Send**.
+5. Back in Moonlight, tap **Desktop** to connect.
 
-### 防止日後斷線
+### Prevent Future Disconnects
 
-- 手機連家裡 Wi-Fi 時，關閉「私密 Wi-Fi 位址／隨機 MAC」。
-- 在 Router 幫所有被控機、PC1 與手機設定 DHCP 固定內網 IP。
-- 手機日後若遺失或換機，記得到每台被控機的 Sunshine 後台把舊裝置 **Unpair**。
+- Turn off private Wi-Fi address / randomized MAC on your phone for your home Wi-Fi network.
+- Assign static DHCP leases in your router for every host, PC1, and your phone.
+- If you lose or replace your phone, click **Unpair** for the old entry on each host.
 
-## 常用操作與熱鍵
+## Controls and Hotkeys
 
-- 手機 Moonlight：建議到設定把操控改成 **Trackpad（觸控板模式）**；三隻手指同時點一下螢幕可叫出或隱藏虛擬鍵盤。
-- 桌面 Moonlight / Sunshine 熱鍵：
-  - `Ctrl + Alt + Shift + Z`：釋放／鎖回滑鼠鍵盤
-  - `Ctrl + Alt + Shift + X`：視窗／全螢幕切換
-  - `Ctrl + Alt + Shift + N`：顯示／隱藏遠端游標
-  - `Ctrl + Alt + Shift + F1~F12`：切換多螢幕
-  - `Ctrl + Alt + Shift + Q`：斷線（不關閉被控端桌面）
+- Mobile Moonlight: Switch input to **Trackpad** mode in settings. Tap the screen with three fingers at once to toggle the on-screen keyboard.
+- Desktop Moonlight hotkeys:
+  - `Ctrl + Alt + Shift + Z`: release or grab mouse and keyboard
+  - `Ctrl + Alt + Shift + X`: toggle windowed and fullscreen
+  - `Ctrl + Alt + Shift + N`: show or hide the remote cursor
+  - `Ctrl + Alt + Shift + F1~F12`: switch monitors
+  - `Ctrl + Alt + Shift + Q`: disconnect without closing the host desktop
 
-## 出問題才需要補做（排錯速查）
+## Troubleshooting (Only If Needed)
 
-- Android 三指點螢幕叫不出鍵盤：常與系統「三指截圖」手勢衝突，到手機系統設定關閉三指截圖即可。
-- 有畫面但滑鼠／鍵盤沒反應：先查 log：
+- **Three-finger tap does not open the keyboard on Android**: It often conflicts with the system three-finger screenshot gesture. Turn that gesture off in Android settings.
+- **Video works, mouse or keyboard does not**: Check the logs first:
   ```bash
   journalctl --user -u app-dev.lizardbyte.app.Sunshine -n 50 | grep -iE 'input|uinput|keyboard|permission'
   ```
-  如果出現權限錯誤，執行 `sudo usermod -aG input "$USER"` 後登出再登入。
-- 無實體螢幕（headless）黑畫面：插一顆 HDMI/DP 虛擬螢幕欺騙器，或用桌面環境指令建立虛擬輸出（例如 Hyprland：`hyprctl output create headless`）。
-- Wayland 擷取報 DRM/KMS 權限錯誤：先用 `getcap "$(readlink -f "$(command -v sunshine)")"` 檢查；缺少 `cap_sys_admin` 才補跑 `sudo setcap cap_sys_admin+p "$(readlink -f "$(command -v sunshine)")"`。
-- 手動加 IP 仍顯示離線：確認沒有連到 Guest Wi-Fi（隔離裝置互連）、沒有 VPN 擋區網，並檢查主機防火牆規則。
+  If you see a permission error, run `sudo usermod -aG input "$USER"`, then log out and back in.
+- **Black screen on a headless host**: Plug in an HDMI or DisplayPort dummy plug, or create a virtual display from your compositor (for example on Hyprland: `hyprctl output create headless`).
+- **Wayland DRM/KMS permission error**: Run `getcap "$(readlink -f "$(command -v sunshine)")"`. Only if `cap_sys_admin` is missing, run `sudo setcap cap_sys_admin+p "$(readlink -f "$(command -v sunshine)")"`.
+- **Host still shows offline after adding its IP**: Confirm neither device is on a guest Wi-Fi network (client isolation), no VPN is blocking LAN traffic, and your firewall rules match the client IP.
